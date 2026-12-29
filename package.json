@@ -1,0 +1,14 @@
+{
+  "name": "kere-hore-activation-server",
+  "version": "1.0.0",
+  "description": "Server aktivasi perangkat, lisensi, dan upload/update APK untuk Kere Hore App Store",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "multer": "^1.4.5-lts.1"
+  }
+}

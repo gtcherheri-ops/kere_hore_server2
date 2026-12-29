@@ -1,0 +1,2352 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kere Hore App Store — Scenic Edition (HP, Android Box & TV)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+    :root {
+      --glass-bg: rgba(255, 255, 255, 0.52);
+      --glass-bg-strong: rgba(255, 255, 255, 0.72);
+      --glass-border: rgba(255, 255, 255, 0.68);
+      --glass-shadow: 0 10px 30px rgba(15, 23, 42, 0.14);
+      --text-main: #0f172a;
+      --text-muted: #334155;
+    }
+
+    body.theme-cyber {
+      --glass-bg: rgba(15, 10, 38, 0.56);
+      --glass-bg-strong: rgba(18, 12, 46, 0.78);
+      --glass-border: rgba(34, 211, 238, 0.45);
+      --glass-shadow: 0 10px 34px rgba(236, 72, 153, 0.22);
+      --text-main: #f8fafc;
+      --text-muted: #bae6fd;
+    }
+
+    body.theme-samurai {
+      --glass-bg: rgba(24, 10, 14, 0.56);
+      --glass-bg-strong: rgba(30, 12, 16, 0.78);
+      --glass-border: rgba(244, 63, 94, 0.45);
+      --glass-shadow: 0 10px 34px rgba(190, 18, 60, 0.28);
+      --text-main: #fff1f2;
+      --text-muted: #fecdd3;
+    }
+
+    body.theme-joker {
+      --glass-bg: rgba(18, 7, 30, 0.58);
+      --glass-bg-strong: rgba(24, 9, 40, 0.80);
+      --glass-border: rgba(132, 204, 22, 0.50);
+      --glass-shadow: 0 10px 34px rgba(132, 204, 22, 0.20);
+      --text-main: #f7fee7;
+      --text-muted: #d9f99d;
+    }
+
+    body.theme-galaxy {
+      --glass-bg: rgba(10, 12, 36, 0.56);
+      --glass-bg-strong: rgba(14, 16, 48, 0.78);
+      --glass-border: rgba(167, 139, 250, 0.45);
+      --glass-shadow: 0 10px 34px rgba(99, 102, 241, 0.28);
+      --text-main: #f5f3ff;
+      --text-muted: #ddd6fe;
+    }
+
+    body.theme-lava {
+      --glass-bg: rgba(28, 9, 6, 0.58);
+      --glass-bg-strong: rgba(38, 12, 8, 0.80);
+      --glass-border: rgba(249, 115, 22, 0.50);
+      --glass-shadow: 0 10px 34px rgba(234, 88, 12, 0.28);
+      --text-main: #fff7ed;
+      --text-muted: #fed7aa;
+    }
+
+    body.theme-matrix {
+      --glass-bg: rgba(2, 18, 8, 0.62);
+      --glass-bg-strong: rgba(4, 24, 10, 0.84);
+      --glass-border: rgba(34, 197, 94, 0.52);
+      --glass-shadow: 0 10px 34px rgba(34, 197, 94, 0.22);
+      --text-main: #dcfce7;
+      --text-muted: #86efac;
+    }
+
+    body.theme-laut {
+      --glass-bg: rgba(6, 32, 54, 0.54);
+      --glass-bg-strong: rgba(8, 42, 68, 0.76);
+      --glass-border: rgba(56, 189, 248, 0.48);
+      --glass-shadow: 0 10px 34px rgba(14, 165, 233, 0.26);
+      --text-main: #f0f9ff;
+      --text-muted: #bae6fd;
+    }
+
+    body.theme-galaxy input, body.theme-galaxy select, body.theme-galaxy textarea,
+    body.theme-lava input, body.theme-lava select, body.theme-lava textarea,
+    body.theme-matrix input, body.theme-matrix select, body.theme-matrix textarea,
+    body.theme-laut input, body.theme-laut select, body.theme-laut textarea {
+      background: rgba(10, 15, 28, 0.76);
+      color: #f8fafc;
+      border-color: rgba(255, 255, 255, 0.24);
+    }
+
+    body.theme-galaxy .text-emerald-700, body.theme-lava .text-emerald-700,
+    body.theme-matrix .text-emerald-700, body.theme-laut .text-emerald-700 { color: #6ee7b7 !important; }
+    body.theme-galaxy .text-sky-600, body.theme-lava .text-sky-600,
+    body.theme-matrix .text-sky-600, body.theme-laut .text-sky-600 { color: #38bdf8 !important; }
+    body.theme-galaxy .text-amber-600, body.theme-lava .text-amber-600,
+    body.theme-matrix .text-amber-600, body.theme-laut .text-amber-600 { color: #fcd34d !important; }
+    body.theme-galaxy .text-indigo-600, body.theme-lava .text-indigo-600,
+    body.theme-matrix .text-indigo-600, body.theme-laut .text-indigo-600 { color: #a5b4fc !important; }
+    body.theme-galaxy .text-violet-700, body.theme-lava .text-violet-700,
+    body.theme-matrix .text-violet-700, body.theme-laut .text-violet-700 { color: #ddd6fe !important; }
+
+    body.theme-animasi {
+      --glass-bg: rgba(255, 255, 255, 0.58);
+      --glass-bg-strong: rgba(255, 255, 255, 0.78);
+      --glass-border: rgba(255, 255, 255, 0.75);
+      --glass-shadow: 0 10px 30px rgba(14, 116, 144, 0.16);
+      --text-main: #0f172a;
+      --text-muted: #1e293b;
+    }
+
+    body.theme-cyber input, body.theme-cyber select, body.theme-cyber textarea,
+    body.theme-samurai input, body.theme-samurai select, body.theme-samurai textarea,
+    body.theme-joker input, body.theme-joker select, body.theme-joker textarea {
+      background: rgba(15, 23, 42, 0.72);
+      color: #f8fafc;
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    body.theme-cyber .text-emerald-700,
+    body.theme-samurai .text-emerald-700,
+    body.theme-joker .text-emerald-700 { color: #6ee7b7 !important; }
+    body.theme-cyber .text-sky-600,
+    body.theme-samurai .text-sky-600,
+    body.theme-joker .text-sky-600 { color: #38bdf8 !important; }
+    body.theme-cyber .text-amber-600,
+    body.theme-samurai .text-amber-600,
+    body.theme-joker .text-amber-600 { color: #fcd34d !important; }
+    body.theme-cyber .text-indigo-600,
+    body.theme-samurai .text-indigo-600,
+    body.theme-joker .text-indigo-600 { color: #a5b4fc !important; }
+    body.theme-cyber .text-violet-700,
+    body.theme-samurai .text-violet-700,
+    body.theme-joker .text-violet-700 { color: #ddd6fe !important; }
+
+    body.theme-cyber input::placeholder, body.theme-samurai input::placeholder, body.theme-joker input::placeholder,
+    body.theme-cyber textarea::placeholder, body.theme-samurai textarea::placeholder, body.theme-joker textarea::placeholder {
+      color: #cbd5e1;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: color 0.4s ease;
+    }
+
+    #cloudCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+    }
+
+    .glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+    }
+
+    .glass-strong {
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+    }
+
+    .text-muted {
+      color: var(--text-muted);
+    }
+
+    .sun-beam {
+      position: fixed;
+      top: -20vh;
+      right: -10vw;
+      width: 70vw;
+      height: 70vw;
+      max-width: 760px;
+      max-height: 760px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 251, 224, 0.55) 0%, rgba(255, 236, 179, 0.16) 40%, transparent 72%);
+      z-index: 0;
+      pointer-events: none;
+      animation: pulseGlow 7s ease-in-out infinite;
+    }
+
+    body.theme-cyber .sun-beam {
+      background: radial-gradient(circle, rgba(236, 72, 153, 0.36) 0%, rgba(34, 211, 238, 0.14) 44%, transparent 72%);
+    }
+    body.theme-samurai .sun-beam {
+      background: radial-gradient(circle, rgba(239, 68, 68, 0.42) 0%, rgba(245, 158, 11, 0.14) 44%, transparent 72%);
+    }
+    body.theme-joker .sun-beam {
+      background: radial-gradient(circle, rgba(132, 204, 22, 0.28) 0%, rgba(168, 85, 247, 0.22) 45%, transparent 72%);
+    }
+    body.theme-galaxy .sun-beam {
+      background: radial-gradient(circle, rgba(167, 139, 250, 0.34) 0%, rgba(56, 189, 248, 0.14) 45%, transparent 72%);
+    }
+    body.theme-lava .sun-beam {
+      background: radial-gradient(circle, rgba(249, 115, 22, 0.40) 0%, rgba(220, 38, 38, 0.18) 45%, transparent 72%);
+    }
+    body.theme-matrix .sun-beam {
+      background: radial-gradient(circle, rgba(34, 197, 94, 0.22) 0%, rgba(16, 185, 129, 0.08) 45%, transparent 72%);
+    }
+    body.theme-laut .sun-beam {
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.36) 0%, rgba(20, 184, 166, 0.14) 45%, transparent 72%);
+    }
+    body.theme-animasi .sun-beam {
+      background: radial-gradient(circle, rgba(254, 249, 195, 0.65) 0%, rgba(125, 211, 252, 0.22) 45%, transparent 72%);
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); opacity: 0.85; }
+      50% { transform: scale(1.06); opacity: 1; }
+    }
+
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .float-soft {
+      animation: floatSoft 4.5s ease-in-out infinite;
+    }
+
+    @keyframes slideInRight {
+      from { opacity: 0; transform: translateX(28px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .toast-enter {
+      animation: slideInRight 0.28s ease-out forwards;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    body.theme-malam input,
+    body.theme-malam select,
+    body.theme-malam textarea {
+      background: rgba(30, 41, 59, 0.85);
+      color: #f8fafc;
+      border-color: rgba(148, 163, 184, 0.35);
+    }
+
+    body.theme-malam input::placeholder,
+    body.theme-malam textarea::placeholder {
+      color: #94a3b8;
+    }
+
+    /* Android Box & Android TV (10-foot UI) Mode */
+    body.mode-tv .app-shell {
+      font-size: 1.08rem;
+    }
+    body.mode-tv #appGrid {
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 1.25rem;
+    }
+    body.mode-tv .tv-focusable:focus,
+    .tv-focusable.tv-focused {
+      outline: none;
+      transform: scale(1.035) translateY(-2px);
+      box-shadow: 0 0 0 3px #38bdf8, 0 0 24px rgba(56, 189, 248, 0.55), 0 18px 36px rgba(15, 23, 42, 0.25) !important;
+      z-index: 10;
+    }
+    .icon-gloss {
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 22px -6px rgba(15, 23, 42, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.55);
+    }
+    .icon-gloss::after {
+      content: '';
+      position: absolute;
+      top: -40%;
+      left: -20%;
+      width: 140%;
+      height: 75%;
+      background: linear-gradient(180deg, rgba(255,255,255,0.42) 0%, rgba(255,255,255,0.06) 100%);
+      transform: rotate(-12deg);
+      pointer-events: none;
+    }
+    body.mode-tv .tv-card-title {
+      font-size: 1.05rem;
+    }
+    body.mode-tv .tv-hint-bar {
+      display: flex !important;
+    }
+  </style>
+</head>
+<body class="theme-cyber">
+  <div class="sun-beam"></div>
+  <canvas id="cloudCanvas"></canvas>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
+
+  <!-- Main Shell -->
+  <div class="app-shell min-h-screen flex flex-col">
+    <!-- Top Header -->
+    <header class="sticky top-0 z-30 px-3 sm:px-6 pt-3">
+      <div class="max-w-7xl mx-auto glass rounded-2xl px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2 sm:gap-4">
+        <!-- Brand -->
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500 via-cyan-500 to-indigo-600 flex items-center justify-center shadow-lg text-white shrink-0">
+            <i data-lucide="cloud-download" class="w-5 h-5"></i>
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-sm sm:text-base font-extrabold tracking-tight truncate leading-tight">Kere Hore Store</h1>
+            <p class="text-[11px] text-muted truncate leading-tight flex items-center gap-1">
+              <span id="statusDot" class="inline-block w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+              <span id="headerStatusText">Menunggu Aktivasi</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Online Server URL Button -->
+        <button id="btnOpenServerConfig" type="button" class="px-3 py-1.5 rounded-xl glass-strong text-xs font-bold flex items-center gap-1.5 hover:scale-105 transition shrink-0" title="Atur URL Server Online">
+          <span id="serverConnDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+          <i data-lucide="globe" class="w-3.5 h-3.5 text-sky-600"></i>
+          <span id="serverConnLabel" class="hidden sm:inline">Atur Server</span>
+          <span class="sm:hidden">Server</span>
+        </button>
+
+        <!-- Right Controls -->
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <!-- 5 Epic World Themes Toggle -->
+          <div class="hidden xl:flex items-center bg-black/15 rounded-xl p-1 gap-0.5" title="Pilih Tema Dunia">
+            <button type="button" data-theme="cyber" class="theme-btn px-2 py-1 rounded-lg text-[11px] font-bold transition">Cyber</button>
+            <button type="button" data-theme="samurai" class="theme-btn px-2 py-1 rounded-lg text-[11px] font-bold transition">Samurai</button>
+            <button type="button" data-theme="joker" class="theme-btn px-2 py-1 rounded-lg text-[11px] font-bold transition">Joker</button>
+            <button type="button" data-theme="animasi" class="theme-btn px-2 py-1 rounded-lg text-[11px] font-bold transition">Animasi</button>
+            <button type="button" data-theme="siang" class="theme-btn px-2 py-1 rounded-lg text-[11px] font-bold transition">Gunung</button>
+          </div>
+          <button id="btnMobileTheme" type="button" class="xl:hidden px-2.5 h-9 rounded-xl glass-strong flex items-center gap-1.5 text-[11px] font-bold hover:scale-105 transition" title="Ganti Tema Dunia">
+            <i data-lucide="sun" class="w-4 h-4"></i>
+          </button>
+
+          <!-- Full Scenery Preview Toggle -->
+          <button id="btnSceneryOnly" type="button" class="w-9 h-9 rounded-xl glass-strong flex items-center justify-center hover:scale-105 transition shrink-0" title="Tampilkan Pemandangan Penuh">
+            <i data-lucide="mountain-snow" class="w-4 h-4 text-emerald-600"></i>
+          </button>
+
+          <!-- Android TV / Box Mode Toggle -->
+          <button id="btnTvMode" type="button" class="px-2.5 h-9 rounded-xl glass-strong flex items-center gap-1.5 text-[11px] font-bold hover:scale-105 transition shrink-0" title="Mode Android Box & Android TV (Navigasi Remote D-Pad)">
+            <i data-lucide="tv" class="w-4 h-4 text-sky-600"></i>
+            <span class="hidden lg:inline">Mode TV</span>
+          </button>
+
+          <!-- Notification Bell -->
+          <button id="btnNotif" type="button" class="relative w-9 h-9 rounded-xl glass-strong flex items-center justify-center hover:scale-105 transition" title="Notifikasi Update APK">
+            <i data-lucide="bell" class="w-4 h-4"></i>
+            <span id="notifBadge" class="hidden absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center shadow">0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 pb-14">
+
+      <!-- ========================================================= -->
+      <!-- VIEW 1: APP STORE KERE HORE                               -->
+      <!-- ========================================================= -->
+      <section id="viewStore" class="space-y-5">
+
+        <!-- Simulation Notice Pill -->
+        <!-- Quick 5-World Theme Selector Bar -->
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+          <span class="text-[11px] font-bold glass rounded-full px-2.5 py-1 shrink-0 opacity-90">Tema:</span>
+          <button type="button" data-theme="cyber" class="theme-btn px-3 py-1 rounded-full text-[11px] font-bold transition shrink-0 glass">Cyber Neon</button>
+          <button type="button" data-theme="samurai" class="theme-btn px-3 py-1 rounded-full text-[11px] font-bold transition shrink-0 glass">Samurai</button>
+          <button type="button" data-theme="joker" class="theme-btn px-3 py-1 rounded-full text-[11px] font-bold transition shrink-0 glass">Joker</button>
+          <button type="button" data-theme="animasi" class="theme-btn px-3 py-1 rounded-full text-[11px] font-bold transition shrink-0 glass">Animasi</button>
+          <button type="button" data-theme="siang" class="theme-btn px-3 py-1 rounded-full text-[11px] font-bold transition shrink-0 glass">Pemandangan</button>
+          <button type="button" data-theme="galaxy" class="theme-btn px-3 py-1 rounded-full text-[11px] font-bold transition shrink-0 glass">Galaxy</button>
+          <button type="button" data-theme="lava" class="theme-btn px-3 py-1 rounded-full text-[11px] font-bold transition shrink-0 glass">Lava</button>
+          <button type="button" data-theme="matrix" class="theme-btn px-3 py-1 rounded-full text-[11px] font-bold transition shrink-0 glass">Matrix</button>
+          <button type="button" data-theme="laut" class="theme-btn px-3 py-1 rounded-full text-[11px] font-bold transition shrink-0 glass">Bawah Laut</button>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-muted px-1">
+          <span class="inline-flex items-center gap-1.5 glass rounded-full px-3 py-1">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-sky-500"></i>
+            Terpisah dari Server Admin — klik <strong>Atur Server</strong> untuk memasukkan URL server online (<code>https://</code>).
+          </span>
+          <span class="inline-flex items-center gap-1.5 glass rounded-full px-3 py-1 font-mono">
+            ID Perangkat: <strong id="pillDeviceId">KH-0000-0000</strong>
+          </span>
+        </div>
+
+        <!-- Activation Lock Screen (shown when device not active) -->
+        <div id="activationGate" class="max-w-xl mx-auto my-6">
+          <div class="glass-strong rounded-3xl p-6 sm:p-8 text-center space-y-5 float-soft">
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-white shadow-xl">
+              <i data-lucide="shield-alert" class="w-8 h-8"></i>
+            </div>
+            <div class="space-y-1.5">
+              <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-700">Akses Terkunci</span>
+              <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">Aktivasi Kere Hore Store</h2>
+              <p class="text-xs sm:text-sm text-muted max-w-md mx-auto">
+                Perangkat ini belum diaktifkan oleh Admin. Masukkan <strong>Kode Aktivasi</strong> atau kirim permintaan ke Server Aktivasi untuk membuka akses download & update APK.
+              </p>
+            </div>
+
+            <div class="rounded-2xl bg-black/5 p-3.5 flex items-center justify-between gap-2 text-left">
+              <div class="min-w-0">
+                <p class="text-[11px] text-muted font-medium">ID Perangkat Anda</p>
+                <p id="gateDeviceId" class="font-mono text-sm sm:text-base font-bold tracking-wide truncate">KH-0000-0000</p>
+              </div>
+              <button id="btnCopyDeviceId" type="button" class="px-3 py-1.5 rounded-xl bg-sky-600 text-white text-xs font-semibold hover:bg-sky-700 transition flex items-center gap-1 shrink-0">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                Salin
+              </button>
+            </div>
+
+            <form id="formRedeemKey" class="space-y-3 text-left">
+              <label class="block text-xs font-semibold">Punya Kode Lisensi dari Admin?</label>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input id="inputLicenseKey" type="text" placeholder="Contoh: KH-VIP-2026-AB12" class="flex-1 rounded-xl border border-slate-300/80 px-3.5 py-2.5 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-sky-500" />
+                <button type="submit" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 text-white text-sm font-bold shadow hover:opacity-95 transition flex items-center justify-center gap-1.5">
+                  <i data-lucide="key-round" class="w-4 h-4"></i>
+                  Aktivasi
+                </button>
+              </div>
+              <p id="gateError" class="hidden text-xs font-medium text-rose-600"></p>
+            </form>
+
+            <div class="pt-2 border-t border-slate-400/20 flex flex-col sm:flex-row items-center justify-center gap-2.5">
+              <button id="btnRequestActivation" type="button" class="w-full sm:w-auto px-4 py-2 rounded-xl border border-sky-500/40 bg-sky-500/10 text-sky-700 font-semibold text-xs hover:bg-sky-500/20 transition flex items-center justify-center gap-1.5">
+                <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                Kirim Request ke Admin
+              </button>
+              <button id="btnGateServerConfig" type="button" class="w-full sm:w-auto px-4 py-2 rounded-xl bg-slate-900 text-white font-semibold text-xs hover:bg-slate-800 transition flex items-center justify-center gap-1.5">
+                <i data-lucide="globe" class="w-3.5 h-3.5"></i>
+                Input URL Server Online
+              </button>
+            </div>
+            <p id="requestStatusNote" class="text-[11px] text-muted hidden"></p>
+          </div>
+        </div>
+
+        <!-- Unlocked App Store Content -->
+        <div id="storeContent" class="hidden space-y-5">
+
+          <!-- Update Banner (shown if updates are available) -->
+          <div id="updateBanner" class="hidden glass-strong rounded-2xl p-4 border-l-4 border-l-rose-500 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-start gap-3">
+              <div class="w-10 h-10 rounded-xl bg-rose-500/15 text-rose-600 flex items-center justify-center shrink-0">
+                <i data-lucide="arrow-up-circle" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="text-sm font-bold" id="updateBannerTitle">Pembaruan APK Tersedia!</h3>
+                <p class="text-xs text-muted" id="updateBannerDesc">Ada versi terbaru dari server yang siap dipasang.</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button id="btnUpdateAll" type="button" class="px-3.5 py-2 rounded-xl bg-rose-500 hover:bg-rose-600 text-white text-xs font-bold shadow transition flex items-center gap-1.5">
+                <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                Update Semua
+              </button>
+              <button id="btnOpenNotifFromBanner" type="button" class="px-3 py-2 rounded-xl bg-black/10 hover:bg-black/15 text-xs font-semibold transition">
+                Lihat Detail
+              </button>
+            </div>
+          </div>
+
+          <!-- Hero Featured Banner -->
+          <div class="glass rounded-3xl p-5 sm:p-7 relative overflow-hidden">
+            <div class="grid md:grid-cols-5 gap-5 items-center relative z-10">
+              <div class="md:col-span-3 space-y-3">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-700 text-[11px] font-bold">
+                  <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+                  Perangkat Aktif &amp; Terverifikasi
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">
+                  APK Pilihan Rakyat,<br />Ringan, Cepat &amp; Terupdate.
+                </h2>
+                <p class="text-xs sm:text-sm text-muted max-w-lg">
+                  Nikmati koleksi aplikasi hemat kuota dan ramah HP kentang. Setiap ada rilis APK baru dari Admin, notifikasi update langsung masuk ke sini.
+                </p>
+                <div class="flex flex-wrap items-center gap-2 pt-1">
+                  <div class="relative flex-1 min-w-[200px] max-w-sm">
+                    <i data-lucide="search" class="w-4 h-4 text-muted absolute left-3 top-1/2 -translate-y-1/2"></i>
+                    <input id="searchInput" type="text" placeholder="Cari APK kere hore..." class="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-300/60 bg-white/75 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-sky-500" />
+                  </div>
+                  <button id="btnCheckUpdates" type="button" class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-bold shadow transition flex items-center gap-1.5">
+                    <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                    Cek Update
+                  </button>
+                </div>
+              </div>
+              <div class="md:col-span-2 grid grid-cols-2 gap-3">
+                <div class="glass-strong rounded-2xl p-3.5 text-center">
+                  <p class="text-2xl font-extrabold text-sky-600" id="statTotalApps">0</p>
+                  <p class="text-[11px] text-muted font-medium">Total APK Server</p>
+                </div>
+                <div class="glass-strong rounded-2xl p-3.5 text-center">
+                  <p class="text-2xl font-extrabold text-emerald-600" id="statInstalledApps">0</p>
+                  <p class="text-[11px] text-muted font-medium">Terpasang</p>
+                </div>
+                <div class="glass-strong rounded-2xl p-3.5 text-center">
+                  <p class="text-2xl font-extrabold text-rose-500" id="statUpdatesCount">0</p>
+                  <p class="text-[11px] text-muted font-medium">Update Tersedia</p>
+                </div>
+                <div class="glass-strong rounded-2xl p-3.5 text-center">
+                  <p class="text-xs font-extrabold text-indigo-600 truncate mt-1.5" id="statLicenseName">VIP</p>
+                  <p class="text-[11px] text-muted font-medium">Status Lisensi</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Category Pills -->
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="categoryBar"></div>
+
+          <!-- App Grid -->
+          <div id="appGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+          <div id="emptyApps" class="hidden glass rounded-2xl p-10 text-center space-y-2">
+            <i data-lucide="cloud-off" class="w-8 h-8 mx-auto text-muted"></i>
+            <p class="font-bold text-sm">Tidak ada APK yang cocok</p>
+            <p class="text-xs text-muted">Coba kata kunci atau kategori lain, atau upload APK baru dari Server Admin.</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Android TV / Box Remote Hint Bar (visible in Mode TV) -->
+  <div id="tvHintBar" class="tv-hint-bar hidden fixed bottom-3 left-1/2 -translate-x-1/2 z-40 glass-strong rounded-full px-5 py-2 items-center gap-4 text-xs font-semibold shadow-2xl border border-sky-400/50">
+    <span class="flex items-center gap-1.5 text-sky-600"><i data-lucide="gamepad-2" class="w-4 h-4"></i> Mode Android TV / Box</span>
+    <span class="text-muted">▲▼◀▶ Navigasi Remote</span>
+    <span class="text-muted">OK / Enter Pilih</span>
+    <span class="text-muted">Esc Tutup Modal</span>
+  </div>
+
+  <!-- Notification Drawer Modal -->
+  <div id="notifModal" class="hidden fixed inset-0 z-40 flex items-start justify-end p-3 sm:p-5 bg-slate-900/30 backdrop-blur-sm">
+    <div class="glass-strong rounded-3xl w-full max-w-md max-h-[85vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="p-4 border-b border-slate-400/20 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i data-lucide="bell-ring" class="w-4 h-4 text-rose-500"></i>
+          <h3 class="text-sm font-extrabold">Notifikasi Update APK</h3>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button id="btnMarkAllRead" type="button" class="text-[11px] font-semibold text-sky-600 hover:underline px-2 py-1">Tandai dibaca</button>
+          <button id="btnCloseNotif" type="button" class="w-8 h-8 rounded-lg hover:bg-black/10 flex items-center justify-center">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+      <div id="notifList" class="p-4 space-y-2.5 overflow-y-auto flex-1"></div>
+    </div>
+  </div>
+
+  <!-- App Detail Modal -->
+  <div id="appDetailModal" class="hidden fixed inset-0 z-40 flex items-center justify-center p-4 bg-slate-900/35 backdrop-blur-sm">
+    <div class="glass-strong rounded-3xl w-full max-w-md p-5 space-y-4 shadow-2xl" id="appDetailContent"></div>
+  </div>
+
+  <!-- Online Server URL Config Modal -->
+  <div id="serverConfigModal" class="hidden fixed inset-0 z-40 flex items-center justify-center p-4 bg-slate-900/45 backdrop-blur-sm">
+    <div class="glass-strong rounded-3xl w-full max-w-md p-5 sm:p-6 space-y-4 shadow-2xl">
+      <div class="flex items-start justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500 to-indigo-600 text-white flex items-center justify-center shadow">
+            <i data-lucide="globe" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="text-sm font-extrabold">Koneksi Server Online</h3>
+            <p class="text-[11px] text-muted">Pisahkan App Store dari Server Admin</p>
+          </div>
+        </div>
+        <button id="btnCloseServerConfig" type="button" class="w-8 h-8 rounded-lg hover:bg-black/10 flex items-center justify-center">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form id="formServerConfig" class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold mb-1">URL Server Aktivasi &amp; APK (HTTPS)</label>
+          <input id="inputServerUrl" type="url" placeholder="https://api.kerehore-anda.com" class="w-full rounded-xl border border-slate-300/80 px-3.5 py-2.5 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-sky-500" />
+          <p class="text-[11px] text-muted mt-1">Kosongkan untuk tetap memakai <strong>Mode Demo Lokal</strong>. Saat server online terhubung, daftar APK &amp; status aktivasi otomatis diambil dari server tersebut.</p>
+        </div>
+        <p id="serverConfigStatus" class="hidden text-xs font-semibold rounded-xl px-3 py-2 bg-black/5"></p>
+        <div class="flex items-center justify-between gap-2 pt-1">
+          <button id="btnUseDemoMode" type="button" class="px-3.5 py-2 rounded-xl bg-black/10 hover:bg-black/15 text-xs font-bold transition">Pakai Demo Lokal</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 text-white text-xs font-bold shadow hover:opacity-95 transition flex items-center gap-1.5">
+            <i data-lucide="plug-zap" class="w-3.5 h-3.5"></i>
+            Simpan &amp; Sinkronkan
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+  <script>
+    // =========================================================================
+    // 1. LIVE ANIMATED CLOUD SCENERY (HTML5 CANVAS)
+    // =========================================================================
+    const canvas = document.getElementById('cloudCanvas');
+    const ctx = canvas.getContext('2d');
+    let cw = 0, ch = 0;
+    let currentTheme = 'cyber';
+    let clouds = [];
+    let birds = [];
+    let stars = [];
+    let waveOffset = 0;
+    let shootingStar = { active: false, x: 0, y: 0, vx: 0, vy: 0, life: 0 };
+    let animFrameId = null;
+
+    function resizeCanvas() {
+      cw = canvas.width = window.innerWidth;
+      ch = canvas.height = window.innerHeight;
+      if (clouds.length === 0) initScene();
+    }
+
+    function initScene() {
+      clouds = [];
+      for (let i = 0; i < 11; i++) {
+        const layer = i < 4 ? 0 : (i < 8 ? 1 : 2); // 0 far, 1 mid, 2 near
+        const scale = layer === 0 ? 0.65 + Math.random() * 0.35 : (layer === 1 ? 0.95 + Math.random() * 0.45 : 1.3 + Math.random() * 0.6);
+        clouds.push({
+          x: Math.random() * (cw + 400) - 200,
+          y: layer === 0 ? ch * (0.08 + Math.random() * 0.28) : (layer === 1 ? ch * (0.24 + Math.random() * 0.38) : ch * (0.58 + Math.random() * 0.35)),
+          speed: (layer === 0 ? 0.14 : (layer === 1 ? 0.28 : 0.46)) + Math.random() * 0.18,
+          scale,
+          layer,
+          puffs: [
+            { ox: -52, oy: 8, r: 34 },
+            { ox: -22, oy: -14, r: 42 },
+            { ox: 18, oy: -8, r: 38 },
+            { ox: 48, oy: 10, r: 30 },
+            { ox: 0, oy: 16, r: 34 }
+          ]
+        });
+      }
+      birds = Array.from({ length: 5 }, (_, i) => ({
+        x: Math.random() * cw,
+        y: ch * (0.14 + Math.random() * 0.25),
+        speed: 0.9 + Math.random() * 0.5,
+        wingPhase: Math.random() * Math.PI * 2,
+        size: 5 + Math.random() * 3
+      }));
+      stars = Array.from({ length: 65 }, () => ({
+        x: Math.random() * cw,
+        y: Math.random() * (ch * 0.68),
+        r: 0.7 + Math.random() * 1.6,
+        twinkle: Math.random() * Math.PI * 2
+      }));
+    }
+
+    // Particles for Cyber rain, Samurai sakura petals, Joker chaos embers, Animasi sparkles
+    let fxParticles = [];
+    function ensureParticles() {
+      if (fxParticles.length > 0) return;
+      for (let i = 0; i < 65; i++) {
+        fxParticles.push({
+          x: Math.random() * cw,
+          y: Math.random() * ch,
+          vx: (Math.random() - 0.5) * 1.4,
+          vy: 0.9 + Math.random() * 2.2,
+          size: 3 + Math.random() * 5,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.08,
+          kind: i % 4
+        });
+      }
+    }
+
+    function drawSkyline(baseY, heights, color, windowColors) {
+      const n = heights.length;
+      const bw = cw / n;
+      for (let i = 0; i < n; i++) {
+        const bh = heights[i] * ch;
+        const bx = i * bw;
+        const by = baseY - bh;
+        ctx.fillStyle = color;
+        ctx.fillRect(bx - 1, by, bw + 2, bh + ch * 0.35);
+
+        // Glowing windows
+        if (windowColors && windowColors.length > 0) {
+          const cols = Math.max(2, Math.floor(bw / 22));
+          const rows = Math.max(2, Math.floor(bh / 22));
+          for (let r = 1; r < rows; r++) {
+            for (let c = 0; c < cols; c++) {
+              const seed = (i * 31 + r * 17 + c * 13);
+              if (seed % 3 !== 0) continue;
+              const wc = windowColors[(seed + Math.floor(waveOffset * 0.3)) % windowColors.length];
+              ctx.fillStyle = wc;
+              ctx.fillRect(bx + 8 + c * 18, by + 10 + r * 18, 7, 9);
+            }
+          }
+        }
+      }
+    }
+
+    function drawCyberWorld() {
+      // Deep synthwave sky
+      const grad = ctx.createLinearGradient(0, 0, 0, ch);
+      grad.addColorStop(0, '#090418');
+      grad.addColorStop(0.48, '#20084a');
+      grad.addColorStop(0.70, '#701a75');
+      grad.addColorStop(1, '#0c0524');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, cw, ch);
+
+      const horizonY = ch * 0.64;
+
+      // Giant Retro Synthwave Sun
+      const sunX = cw * 0.5;
+      const sunY = horizonY - ch * 0.08;
+      const sunR = Math.min(cw, ch) * 0.19;
+      ctx.save();
+      const sGrad = ctx.createLinearGradient(sunX, sunY - sunR, sunX, sunY + sunR);
+      sGrad.addColorStop(0, '#fde047');
+      sGrad.addColorStop(0.45, '#f472b6');
+      sGrad.addColorStop(1, '#c026d3');
+      ctx.fillStyle = sGrad;
+      ctx.beginPath();
+      ctx.arc(sunX, sunY, sunR, 0, Math.PI * 2);
+      ctx.fill();
+      // Horizontal scanline cuts on lower half of sun
+      ctx.fillStyle = '#20084a';
+      for (let i = 0; i < 6; i++) {
+        ctx.fillRect(sunX - sunR, sunY + sunR * (0.08 + i * 0.14), sunR * 2, 3 + i * 1.4);
+      }
+      ctx.restore();
+
+      // Futuristic Skyline
+      const bHeights = [0.22, 0.34, 0.18, 0.42, 0.28, 0.14, 0.30, 0.46, 0.22, 0.36, 0.26, 0.40, 0.19, 0.33, 0.24, 0.38];
+      drawSkyline(horizonY, bHeights, '#0c0720', ['rgba(34,211,238,0.85)', 'rgba(236,72,153,0.8)', 'rgba(250,204,21,0.55)']);
+
+      // Moving Neon Perspective Grid Floor
+      ctx.save();
+      const floorGrad = ctx.createLinearGradient(0, horizonY, 0, ch);
+      floorGrad.addColorStop(0, 'rgba(236, 72, 153, 0.25)');
+      floorGrad.addColorStop(1, 'rgba(9, 4, 24, 0.96)');
+      ctx.fillStyle = floorGrad;
+      ctx.fillRect(0, horizonY, cw, ch - horizonY);
+
+      ctx.strokeStyle = 'rgba(34, 211, 238, 0.58)';
+      ctx.lineWidth = 1.4;
+      // Vertical perspective lines
+      for (let i = -10; i <= 10; i++) {
+        ctx.beginPath();
+        ctx.moveTo(cw * 0.5 + i * 26, horizonY);
+        ctx.lineTo(cw * 0.5 + i * 165, ch);
+        ctx.stroke();
+      }
+      // Scrolling horizontal lines
+      ctx.strokeStyle = 'rgba(236, 72, 153, 0.58)';
+      const gridOff = (waveOffset * 18) % 36;
+      for (let y = gridOff; y < ch - horizonY; y += 36) {
+        const gy = horizonY + Math.pow(y / (ch - horizonY), 1.45) * (ch - horizonY);
+        ctx.beginPath();
+        ctx.moveTo(0, gy);
+        ctx.lineTo(cw, gy);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // Digital Neon Rain Streaks
+      ensureParticles();
+      fxParticles.forEach(p => {
+        p.y += p.vy * 4.5;
+        if (p.y > ch) { p.y = -20; p.x = Math.random() * cw; }
+        ctx.strokeStyle = p.kind % 2 === 0 ? 'rgba(34,211,238,0.48)' : 'rgba(236,72,153,0.45)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+        ctx.lineTo(p.x, p.y + 18);
+        ctx.stroke();
+      });
+    }
+
+    function drawToriiGate(cx, baseY, scale) {
+      ctx.save();
+      ctx.translate(cx, baseY);
+      ctx.scale(scale, scale);
+      ctx.fillStyle = '#7f1d1d';
+      // Pillars
+      ctx.fillRect(-58, -110, 14, 110);
+      ctx.fillRect(44, -110, 14, 110);
+      // Lower beam (nuki)
+      ctx.fillRect(-76, -86, 152, 11);
+      // Center tablet
+      ctx.fillStyle = '#1c1917';
+      ctx.fillRect(-10, -112, 20, 26);
+      // Curved top beam (kasagi)
+      ctx.fillStyle = '#991b1b';
+      ctx.beginPath();
+      ctx.moveTo(-98, -118);
+      ctx.quadraticCurveTo(0, -104, 98, -118);
+      ctx.lineTo(92, -104);
+      ctx.quadraticCurveTo(0, -94, -92, -104);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = '#1c1917';
+      ctx.fillRect(-98, -122, 196, 6);
+      ctx.restore();
+    }
+
+    function drawSamuraiWorld() {
+      // Dramatic Crimson-Gold Dawn Sky
+      const grad = ctx.createLinearGradient(0, 0, 0, ch);
+      grad.addColorStop(0, '#1f0b14');
+      grad.addColorStop(0.38, '#7f1d1d');
+      grad.addColorStop(0.72, '#dc2626');
+      grad.addColorStop(1, '#fca5a5');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, cw, ch);
+
+      const horizonY = ch * 0.66;
+
+      // Giant Iconic Red Sun
+      const sunX = cw * 0.5;
+      const sunY = ch * 0.42;
+      const sunR = Math.min(cw, ch) * 0.24;
+      const sunG = ctx.createRadialGradient(sunX, sunY, sunR * 0.2, sunX, sunY, sunR);
+      sunG.addColorStop(0, '#fef08a');
+      sunG.addColorStop(0.35, '#ef4444');
+      sunG.addColorStop(1, 'rgba(220,38,38,0.88)');
+      ctx.fillStyle = sunG;
+      ctx.beginPath();
+      ctx.arc(sunX, sunY, sunR, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Misty Mount Fuji-like central ridge + side mountains
+      drawMountainRange(horizonY + 20, [90, 145, 70, 230, 110, 175, 80], '#2e1017', '#450a0a');
+      drawMountainRange(ch * 0.84, [130, 75, 32, 18, 45, 95, 145], '#17060a', '#090305');
+
+      // Iconic Torii Gate silhouette on horizon
+      drawToriiGate(cw * 0.5, horizonY + 34, Math.min(1.15, cw / 900));
+
+      // Drifting soft golden mist
+      ctx.fillStyle = 'rgba(254, 215, 170, 0.14)';
+      ctx.fillRect(0, horizonY - 12, cw, 58);
+
+      // Falling Sakura Cherry Blossom Petals
+      ensureParticles();
+      fxParticles.forEach(p => {
+        p.x += Math.sin(waveOffset + p.kind) * 0.9 - 0.6;
+        p.y += p.vy * 0.9;
+        p.rot += p.vrot;
+        if (p.y > ch + 20) { p.y = -20; p.x = Math.random() * cw; }
+        if (p.x < -20) p.x = cw + 20;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.kind % 2 === 0 ? 'rgba(255, 228, 230, 0.92)' : 'rgba(251, 113, 133, 0.86)';
+        ctx.beginPath();
+        ctx.ellipse(0, 0, p.size * 1.15, p.size * 0.62, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      });
+    }
+
+    function drawJokerWorld() {
+      // Dramatic Toxic Purple & Acid Green Night Sky
+      const grad = ctx.createLinearGradient(0, 0, 0, ch);
+      grad.addColorStop(0, '#090214');
+      grad.addColorStop(0.45, '#2e1065');
+      grad.addColorStop(0.78, '#581c87');
+      grad.addColorStop(1, '#052e16');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, cw, ch);
+
+      // Eerie Giant Toxic Green Moon
+      const mx = cw * 0.72;
+      const my = ch * 0.28;
+      const mr = Math.min(cw, ch) * 0.14;
+      const mGrad = ctx.createRadialGradient(mx, my, mr * 0.15, mx, my, mr * 1.8);
+      mGrad.addColorStop(0, 'rgba(217, 249, 157, 0.95)');
+      mGrad.addColorStop(0.45, 'rgba(132, 204, 22, 0.45)');
+      mGrad.addColorStop(1, 'rgba(132, 204, 22, 0)');
+      ctx.fillStyle = mGrad;
+      ctx.beginPath();
+      ctx.arc(mx, my, mr * 1.8, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#d9f99d';
+      ctx.beginPath();
+      ctx.arc(mx, my, mr, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Gothic City Skyline with toxic green & purple windows
+      const gHeights = [0.28, 0.42, 0.24, 0.50, 0.31, 0.19, 0.36, 0.48, 0.26, 0.40, 0.32, 0.52, 0.22, 0.38];
+      drawSkyline(ch * 0.86, gHeights, '#0c0416', ['rgba(132,204,22,0.85)', 'rgba(192,132,252,0.8)', 'rgba(232,121,249,0.5)']);
+
+      // Swirling toxic smoke mist at street level
+      ctx.fillStyle = 'rgba(132, 204, 22, 0.14)';
+      ctx.beginPath();
+      ctx.ellipse(cw * 0.3 + Math.sin(waveOffset * 0.5) * 40, ch * 0.86, cw * 0.45, 70, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = 'rgba(168, 85, 247, 0.18)';
+      ctx.beginPath();
+      ctx.ellipse(cw * 0.7 - Math.cos(waveOffset * 0.5) * 40, ch * 0.88, cw * 0.45, 80, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Floating Neon Chaos Embers & Card Diamonds (♦ ♣)
+      ensureParticles();
+      fxParticles.forEach(p => {
+        p.y -= p.vy * 0.55;
+        p.x += Math.sin(waveOffset * 0.9 + p.kind) * 0.7;
+        p.rot += p.vrot * 0.6;
+        if (p.y < -25) { p.y = ch + 20; p.x = Math.random() * cw; }
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        if (p.kind === 0) {
+          // glowing diamond
+          ctx.fillStyle = 'rgba(163, 230, 53, 0.82)';
+          ctx.beginPath();
+          ctx.moveTo(0, -p.size * 1.4);
+          ctx.lineTo(p.size * 0.95, 0);
+          ctx.lineTo(0, p.size * 1.4);
+          ctx.lineTo(-p.size * 0.95, 0);
+          ctx.closePath();
+          ctx.fill();
+        } else {
+          ctx.fillStyle = p.kind % 2 === 0 ? 'rgba(192,132,252,0.75)' : 'rgba(132,204,22,0.68)';
+          ctx.beginPath();
+          ctx.arc(0, 0, p.size * 0.65, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      });
+    }
+
+    function drawAnimasiWorld() {
+      // Vibrant Anime Sky (Makoto Shinkai / Ghibli pastel daylight)
+      const grad = ctx.createLinearGradient(0, 0, 0, ch);
+      grad.addColorStop(0, '#0284c7');
+      grad.addColorStop(0.36, '#38bdf8');
+      grad.addColorStop(0.70, '#bae6fd');
+      grad.addColorStop(1, '#fef9c3');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, cw, ch);
+
+      // Sunburst diagonal rays
+      ctx.save();
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.16)';
+      for (let i = 0; i < 4; i++) {
+        ctx.beginPath();
+        ctx.moveTo(cw * (0.68 + i * 0.08), 0);
+        ctx.lineTo(cw * (0.74 + i * 0.08), 0);
+        ctx.lineTo(cw * (0.35 + i * 0.12), ch);
+        ctx.lineTo(cw * (0.24 + i * 0.12), ch);
+        ctx.closePath();
+        ctx.fill();
+      }
+      ctx.restore();
+
+      // Big fluffy anime cumulus clouds
+      clouds.sort((a, b) => a.layer - b.layer);
+      clouds.forEach(c => {
+        c.x += c.speed * 1.4;
+        if (c.x - 160 * c.scale > cw) c.x = -180 * c.scale;
+        drawCloud(c);
+      });
+
+      // Rolling vibrant green anime meadow hills
+      drawMountainRange(ch * 0.72, [60, 145, 95, 195, 115, 150, 75], '#15803d', '#4ade80');
+      drawMountainRange(ch * 0.88, [120, 70, 28, 12, 42, 95, 130], '#166534', '#22c55e');
+
+      // Sparkling wind ribbons / glowing fireflies
+      ensureParticles();
+      fxParticles.forEach(p => {
+        p.x += p.vy * 0.8;
+        p.y += Math.sin(waveOffset + p.kind) * 0.6;
+        if (p.x > cw + 20) { p.x = -20; p.y = Math.random() * ch; }
+        ctx.fillStyle = 'rgba(254, 249, 195, 0.78)';
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size * 0.45, 0, Math.PI * 2);
+        ctx.fill();
+      });
+    }
+
+    function drawSky() {
+      const grad = ctx.createLinearGradient(0, 0, 0, ch);
+      grad.addColorStop(0, '#0ea5e9');
+      grad.addColorStop(0.42, '#7dd3fc');
+      grad.addColorStop(0.78, '#e0f2fe');
+      grad.addColorStop(1, '#f8fafc');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, cw, ch);
+
+      const cx = cw * 0.82;
+      const cy = ch * 0.16;
+      ctx.fillStyle = 'rgba(255, 251, 214, 0.94)';
+      ctx.beginPath();
+      ctx.arc(cx, cy, 42, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    function drawCloud(c) {
+      ctx.save();
+      ctx.translate(c.x, c.y);
+      ctx.scale(c.scale, c.scale);
+      const a = c.layer === 0 ? 0.65 : (c.layer === 1 ? 0.85 : 0.96);
+      ctx.fillStyle = `rgba(186, 230, 253, ${a * 0.8})`;
+      ctx.beginPath();
+      c.puffs.forEach(p => { ctx.moveTo(p.ox + p.r, p.oy + 8); ctx.arc(p.ox, p.oy + 8, p.r * 0.96, 0, Math.PI * 2); });
+      ctx.fill();
+      ctx.fillStyle = `rgba(255, 255, 255, ${a})`;
+      ctx.beginPath();
+      c.puffs.forEach(p => { ctx.moveTo(p.ox + p.r, p.oy); ctx.arc(p.ox, p.oy, p.r, 0, Math.PI * 2); });
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawBirds() {
+      ctx.strokeStyle = 'rgba(15, 23, 42, 0.35)';
+      ctx.lineWidth = 1.6;
+      birds.forEach(b => {
+        b.x += b.speed;
+        b.wingPhase += 0.14;
+        if (b.x > cw + 40) { b.x = -40; b.y = ch * (0.12 + Math.random() * 0.26); }
+        const flap = Math.sin(b.wingPhase) * 4;
+        ctx.beginPath();
+        ctx.moveTo(b.x - b.size, b.y + flap);
+        ctx.quadraticCurveTo(b.x - b.size / 2, b.y - 3, b.x, b.y);
+        ctx.quadraticCurveTo(b.x + b.size / 2, b.y - 3, b.x + b.size, b.y + flap);
+        ctx.stroke();
+      });
+    }
+
+    function drawMountainRange(baseY, peaks, color, mistColor) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(0, ch);
+      ctx.lineTo(0, baseY);
+      const segW = cw / (peaks.length - 1);
+      for (let i = 0; i < peaks.length; i++) {
+        const px = i * segW;
+        const py = baseY - peaks[i];
+        if (i === 0) ctx.lineTo(px, py);
+        else {
+          const prevX = (i - 1) * segW;
+          const prevY = baseY - peaks[i - 1];
+          ctx.quadraticCurveTo(prevX, prevY, (prevX + px) / 2, (prevY + py) / 2);
+          if (i === peaks.length - 1) ctx.lineTo(px, py);
+        }
+      }
+      ctx.lineTo(cw, ch);
+      ctx.closePath();
+      const grad = ctx.createLinearGradient(0, baseY - Math.max(...peaks), 0, baseY + 120);
+      grad.addColorStop(0, color);
+      grad.addColorStop(1, mistColor);
+      ctx.fillStyle = grad;
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawPineTree(x, y, h, color) {
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.moveTo(x, y - h); ctx.lineTo(x - h * 0.28, y - h * 0.2); ctx.lineTo(x + h * 0.28, y - h * 0.2);
+      ctx.closePath(); ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(x, y - h * 0.72); ctx.lineTo(x - h * 0.36, y); ctx.lineTo(x + h * 0.36, y);
+      ctx.closePath(); ctx.fill();
+    }
+
+    function drawSnowCap(px, py, w, h, color) {
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.moveTo(px, py); ctx.lineTo(px - w * 0.52, py + h); ctx.lineTo(px - w * 0.16, py + h * 0.72);
+      ctx.lineTo(px, py + h * 0.96); ctx.lineTo(px + w * 0.18, py + h * 0.7); ctx.lineTo(px + w * 0.52, py + h);
+      ctx.closePath(); ctx.fill();
+    }
+
+    function drawScenicMountainWorld() {
+      drawSky();
+      clouds.sort((a, b) => a.layer - b.layer);
+      clouds.forEach(c => { c.x += c.speed; if (c.x - 160 * c.scale > cw) c.x = -180 * c.scale; drawCloud(c); });
+      drawBirds();
+
+      const horizonY = ch * 0.54;
+      const farPeaks = [80, 210, 145, 275, 170, 240, 115, 195, 95];
+      drawMountainRange(horizonY, farPeaks, '#3b82c4', '#bae6fd');
+      const farSeg = cw / (farPeaks.length - 1);
+      [1, 3, 5, 7].forEach(i => drawSnowCap(i * farSeg, horizonY - farPeaks[i], farSeg * 0.44, farPeaks[i] * 0.30, 'rgba(255,255,255,0.92)'));
+      ctx.fillStyle = 'rgba(240, 249, 255, 0.36)';
+      ctx.fillRect(0, horizonY - 22, cw, 64);
+      drawMountainRange(horizonY + 85, [65, 140, 75, 185, 105, 155, 72, 130, 58], '#1d7a6f', '#6ee7b7');
+
+      const lakeY = ch * 0.68;
+      const lakeGrad = ctx.createLinearGradient(0, lakeY, 0, ch);
+      lakeGrad.addColorStop(0, '#38bdf8');
+      lakeGrad.addColorStop(1, '#0369a1');
+      ctx.fillStyle = lakeGrad;
+      ctx.fillRect(0, lakeY, cw, ch - lakeY);
+
+      ctx.fillStyle = 'rgba(255,255,255,0.55)';
+      for (let i = 0; i < 12; i++) {
+        const ry = lakeY + 10 + i * ((ch - lakeY) / 13);
+        const rw = 28 + i * 11 + Math.sin(waveOffset + i) * 16;
+        ctx.fillRect(cw * 0.82 - rw / 2 + Math.cos(waveOffset * 0.8 + i) * 6, ry, rw, 3);
+      }
+
+      drawMountainRange(ch * 0.85, [155, 92, 34, -18, 28, 98, 165], '#14532d', '#064e3b');
+      const sway = Math.sin(waveOffset * 0.7) * 1.6;
+      [0.02, 0.05, 0.08, 0.115, 0.15, 0.185, 0.815, 0.85, 0.885, 0.92, 0.955, 0.985].forEach((pos, idx) => {
+        drawPineTree(cw * pos + sway * (idx % 2 === 0 ? 1 : -0.7), ch * 0.84 + (idx % 3) * 9, 44 + (idx % 3) * 18, '#052e16');
+      });
+    }
+
+    // Matrix rain columns
+    let matrixCols = [];
+    const matrixChars = '01アイウエオカキクケコサシスセソタチツテトKEREHORE';
+    function ensureMatrixCols() {
+      const count = Math.max(12, Math.floor(cw / 18));
+      if (matrixCols.length !== count) {
+        matrixCols = Array.from({ length: count }, () => Math.floor(Math.random() * 40));
+      }
+    }
+
+    function drawGalaxyWorld() {
+      const grad = ctx.createLinearGradient(0, 0, cw, ch);
+      grad.addColorStop(0, '#03020d');
+      grad.addColorStop(0.45, '#130b36');
+      grad.addColorStop(0.75, '#1e1b4b');
+      grad.addColorStop(1, '#09071f');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, cw, ch);
+
+      // Soft swirling nebula clouds
+      const neb1 = ctx.createRadialGradient(cw * 0.25, ch * 0.35, 10, cw * 0.25, ch * 0.35, cw * 0.38);
+      neb1.addColorStop(0, 'rgba(168, 85, 247, 0.34)');
+      neb1.addColorStop(1, 'rgba(168, 85, 247, 0)');
+      ctx.fillStyle = neb1;
+      ctx.fillRect(0, 0, cw, ch);
+
+      const neb2 = ctx.createRadialGradient(cw * 0.78, ch * 0.65, 10, cw * 0.78, ch * 0.65, cw * 0.36);
+      neb2.addColorStop(0, 'rgba(56, 189, 248, 0.28)');
+      neb2.addColorStop(1, 'rgba(56, 189, 248, 0)');
+      ctx.fillStyle = neb2;
+      ctx.fillRect(0, 0, cw, ch);
+
+      // Twinkling deep starfield
+      stars.forEach(s => {
+        s.twinkle += 0.03;
+        const alpha = 0.4 + 0.6 * Math.abs(Math.sin(s.twinkle));
+        ctx.fillStyle = `rgba(248, 250, 252, ${alpha.toFixed(2)})`;
+        ctx.beginPath();
+        ctx.arc(s.x, (s.y * 1.45) % ch, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Giant Ringed Planet
+      const px = cw * 0.76;
+      const py = ch * 0.34;
+      const pr = Math.min(cw, ch) * 0.12;
+      ctx.save();
+      ctx.translate(px, py);
+      // Back ring
+      ctx.rotate(-0.28);
+      ctx.strokeStyle = 'rgba(196, 181, 253, 0.55)';
+      ctx.lineWidth = 10;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, pr * 2.15, pr * 0.46, 0, Math.PI, Math.PI * 2);
+      ctx.stroke();
+      // Planet body
+      const pGrad = ctx.createLinearGradient(-pr, -pr, pr, pr);
+      pGrad.addColorStop(0, '#c4b5fd');
+      pGrad.addColorStop(0.55, '#6366f1');
+      pGrad.addColorStop(1, '#1e1b4b');
+      ctx.fillStyle = pGrad;
+      ctx.beginPath();
+      ctx.arc(0, 0, pr, 0, Math.PI * 2);
+      ctx.fill();
+      // Front ring
+      ctx.strokeStyle = 'rgba(221, 214, 254, 0.78)';
+      ctx.lineWidth = 10;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, pr * 2.15, pr * 0.46, 0, 0, Math.PI);
+      ctx.stroke();
+      ctx.restore();
+
+      // Occasional Comet
+      const cx = (waveOffset * 95) % (cw + 400) - 200;
+      const cy = ch * 0.18 + Math.sin(waveOffset * 0.25) * 40;
+      const cGrad = ctx.createLinearGradient(cx, cy, cx - 120, cy - 34);
+      cGrad.addColorStop(0, 'rgba(255,255,255,0.9)');
+      cGrad.addColorStop(1, 'rgba(56,189,248,0)');
+      ctx.strokeStyle = cGrad;
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(cx - 120, cy - 34);
+      ctx.stroke();
+    }
+
+    function drawLavaWorld() {
+      const grad = ctx.createLinearGradient(0, 0, 0, ch);
+      grad.addColorStop(0, '#140504');
+      grad.addColorStop(0.45, '#450a0a');
+      grad.addColorStop(0.76, '#9a3412');
+      grad.addColorStop(1, '#ea580c');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, cw, ch);
+
+      // Fiery volcanic crater glow in center
+      const gx = cw * 0.5;
+      const gy = ch * 0.62;
+      const vGlow = ctx.createRadialGradient(gx, gy, 20, gx, gy, cw * 0.42);
+      vGlow.addColorStop(0, 'rgba(254, 240, 138, 0.55)');
+      vGlow.addColorStop(0.45, 'rgba(249, 115, 22, 0.32)');
+      vGlow.addColorStop(1, 'rgba(220, 38, 38, 0)');
+      ctx.fillStyle = vGlow;
+      ctx.fillRect(0, 0, cw, ch);
+
+      // Volcanic Obsidian Ridges
+      drawMountainRange(ch * 0.68, [95, 165, 80, 220, 120, 190, 90], '#270a06', '#0f0302');
+      drawMountainRange(ch * 0.85, [135, 80, 36, 10, 48, 92, 140], '#120402', '#090201');
+
+      // Pulsing molten lava river at bottom
+      const lavaY = ch * 0.89;
+      ctx.fillStyle = 'rgba(251, 146, 60, 0.82)';
+      ctx.fillRect(0, lavaY, cw, ch - lavaY);
+      ctx.fillStyle = 'rgba(254, 240, 138, 0.65)';
+      for (let i = 0; i < 10; i++) {
+        const lx = ((i * 150) + waveOffset * 28) % cw;
+        ctx.fillRect(lx, lavaY + 8 + (i % 3) * 14, 65 + Math.sin(waveOffset + i) * 18, 4);
+      }
+
+      // Rising glowing fire embers
+      ensureParticles();
+      fxParticles.forEach(p => {
+        p.y -= p.vy * 1.45;
+        p.x += Math.sin(waveOffset * 1.4 + p.kind) * 0.9;
+        if (p.y < -15) { p.y = ch + 10; p.x = Math.random() * cw; }
+        ctx.fillStyle = p.kind % 2 === 0 ? 'rgba(254, 240, 138, 0.92)' : 'rgba(249, 115, 22, 0.86)';
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size * 0.55, 0, Math.PI * 2);
+        ctx.fill();
+      });
+    }
+
+    function drawMatrixWorld() {
+      ensureMatrixCols();
+      // Subtle dark trailing effect
+      ctx.fillStyle = 'rgba(1, 12, 5, 0.24)';
+      ctx.fillRect(0, 0, cw, ch);
+      ctx.font = 'bold 15px monospace';
+      for (let i = 0; i < matrixCols.length; i++) {
+        const x = i * 18;
+        const y = matrixCols[i] * 18;
+        const chTxt = matrixChars[Math.floor(Math.random() * matrixChars.length)];
+        ctx.fillStyle = (i + Math.floor(waveOffset * 4)) % 5 === 0 ? '#bbf7d0' : '#22c55e';
+        ctx.fillText(chTxt, x, y);
+        if (y > ch && Math.random() > 0.94) {
+          matrixCols[i] = 0;
+        } else {
+          matrixCols[i] += 0.55;
+        }
+      }
+    }
+
+    function drawLautWorld() {
+      const grad = ctx.createLinearGradient(0, 0, 0, ch);
+      grad.addColorStop(0, '#0284c7');
+      grad.addColorStop(0.35, '#0369a1');
+      grad.addColorStop(0.75, '#083344');
+      grad.addColorStop(1, '#042f2e');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, cw, ch);
+
+      // Diagonal underwater god-rays
+      ctx.save();
+      ctx.fillStyle = 'rgba(186, 230, 253, 0.14)';
+      for (let i = 0; i < 5; i++) {
+        const rx = cw * (0.1 + i * 0.2) + Math.sin(waveOffset * 0.4 + i) * 28;
+        ctx.beginPath();
+        ctx.moveTo(rx, 0);
+        ctx.lineTo(rx + 60, 0);
+        ctx.lineTo(rx - 90, ch);
+        ctx.lineTo(rx - 180, ch);
+        ctx.closePath();
+        ctx.fill();
+      }
+      ctx.restore();
+
+      // Coral & sandy seabed silhouette
+      drawMountainRange(ch * 0.90, [48, 22, 65, 30, 52, 20, 72], '#064e3b', '#022c22');
+
+      // Rising crystal bubbles
+      ensureParticles();
+      fxParticles.forEach(p => {
+        p.y -= p.vy * 0.85;
+        p.x += Math.sin(waveOffset + p.kind) * 0.65;
+        if (p.y < -20) { p.y = ch + 20; p.x = Math.random() * cw; }
+        ctx.strokeStyle = 'rgba(224, 242, 254, 0.72)';
+        ctx.fillStyle = 'rgba(186, 230, 253, 0.18)';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size * 0.9, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      });
+
+      // Tiny swimming fish silhouettes
+      ctx.fillStyle = 'rgba(12, 74, 110, 0.65)';
+      for (let i = 0; i < 5; i++) {
+        const fx = ((waveOffset * (32 + i * 8)) + i * 260) % (cw + 100) - 50;
+        const fy = ch * (0.28 + i * 0.11) + Math.sin(waveOffset * 1.2 + i) * 14;
+        ctx.beginPath();
+        ctx.ellipse(fx, fy, 12, 5.5, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(fx - 10, fy);
+        ctx.lineTo(fx - 18, fy - 6);
+        ctx.lineTo(fx - 18, fy + 6);
+        ctx.closePath();
+        ctx.fill();
+      }
+    }
+
+    function animate() {
+      waveOffset += 0.025;
+      if (currentTheme === 'cyber') drawCyberWorld();
+      else if (currentTheme === 'samurai') drawSamuraiWorld();
+      else if (currentTheme === 'joker') drawJokerWorld();
+      else if (currentTheme === 'animasi') drawAnimasiWorld();
+      else if (currentTheme === 'galaxy') drawGalaxyWorld();
+      else if (currentTheme === 'lava') drawLavaWorld();
+      else if (currentTheme === 'matrix') drawMatrixWorld();
+      else if (currentTheme === 'laut') drawLautWorld();
+      else drawScenicMountainWorld();
+      animFrameId = requestAnimationFrame(animate);
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+    if (animFrameId) cancelAnimationFrame(animFrameId);
+    animate();
+
+    // =========================================================================
+    // 2. STATE & PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEY = 'kere_hore_store_state_v2';
+
+    function genId(prefix = 'KH') {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      const seg = (n) => Array.from({ length: n }, () => chars[Math.floor(Math.random() * chars.length)]).join('');
+      return `${prefix}-${seg(4)}-${seg(4)}`;
+    }
+
+    function nowTime() {
+      const d = new Date();
+      return d.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function defaultState() {
+      const myDevId = 'KH-HP01-9X2K';
+      return {
+        theme: 'cyber',
+        currentDeviceId: myDevId,
+        serverUrl: '',
+        tvMode: false,
+        activeView: 'store',
+        activeAdminTab: 'devices',
+        uploadMode: 'new',
+        selectedCategory: 'Semua',
+        searchQuery: '',
+        devices: [
+          {
+            id: myDevId,
+            label: 'Perangkat Ini (Browser)',
+            status: 'active',
+            tier: 'VIP-HEMAT',
+            requestedAt: 'Hari ini'
+          },
+          {
+            id: 'KH-REDM-4B7Q',
+            label: 'HP Redmi 9A - Budi',
+            status: 'pending',
+            tier: 'KERE-HORE',
+            requestedAt: 'Baru saja'
+          },
+          {
+            id: 'KH-INFI-8M2P',
+            label: 'Infinix Hot 12 - Siti',
+            status: 'active',
+            tier: 'LIFETIME',
+            requestedAt: 'Kemarin'
+          }
+        ],
+        licenses: [
+          { key: 'KH-VIP-2026-AB12', tier: 'VIP-HEMAT', label: 'Promo Launching', usedBy: null },
+          { key: 'KH-SULTAN-9999', tier: 'LIFETIME', label: 'Tester Admin', usedBy: null }
+        ],
+        apks: [
+          {
+            id: 'app-1',
+            name: 'HematRAM Cleaner',
+            pkg: 'com.kerehore.ramcleaner',
+            category: 'Utilitas',
+            version: '2.4.0',
+            versionCode: 24,
+            size: '3.1 MB',
+            color: 'from-emerald-500 to-teal-600',
+            icon: 'cpu',
+            rating: '4.9',
+            downloads: '14.2K',
+            changelog: 'Pembersihan cache otomatis lebih cepat & ringan untuk RAM 2GB.',
+            updatedAt: 'Baru saja'
+          },
+          {
+            id: 'app-2',
+            name: 'AwanTube Lite',
+            pkg: 'com.kerehore.awantube',
+            category: 'Hiburan',
+            version: '1.8.2',
+            versionCode: 18,
+            size: '5.4 MB',
+            color: 'from-rose-500 to-pink-600',
+            icon: 'play-circle',
+            rating: '4.8',
+            downloads: '29.8K',
+            changelog: 'Mode hemat kuota 360p & putar latar belakang stabil.',
+            updatedAt: '2 jam lalu'
+          },
+          {
+            id: 'app-3',
+            name: 'Catatan Warung',
+            pkg: 'com.kerehore.warung',
+            category: 'Produktivitas',
+            version: '3.1.0',
+            versionCode: 31,
+            size: '2.8 MB',
+            color: 'from-amber-500 to-orange-500',
+            icon: 'notebook-pen',
+            rating: '4.9',
+            downloads: '9.5K',
+            changelog: 'Tambah fitur struk PDF & rekap hutang pelanggan otomatis.',
+            updatedAt: 'Kemarin'
+          },
+          {
+            id: 'app-4',
+            name: 'WiFi Radar Mini',
+            pkg: 'com.kerehore.wifiradar',
+            category: 'Utilitas',
+            version: '1.4.0',
+            versionCode: 14,
+            size: '1.9 MB',
+            color: 'from-sky-500 to-cyan-500',
+            icon: 'wifi',
+            rating: '4.7',
+            downloads: '18.1K',
+            changelog: 'Deteksi sinyal terkuat sekitar & ping checker anti lag.',
+            updatedAt: '3 hari lalu'
+          },
+          {
+            id: 'app-5',
+            name: 'Catur Nusantara Lite',
+            pkg: 'com.kerehore.catur',
+            category: 'Game',
+            version: '1.2.1',
+            versionCode: 12,
+            size: '4.6 MB',
+            color: 'from-indigo-500 to-purple-600',
+            icon: 'gamepad-2',
+            rating: '4.8',
+            downloads: '11.4K',
+            changelog: 'AI level master baru & papan tema awan malam.',
+            updatedAt: '1 minggu lalu'
+          },
+          {
+            id: 'app-6',
+            name: 'Kompres Foto Pro',
+            pkg: 'com.kerehore.kompres',
+            category: 'Ringan',
+            version: '2.0.5',
+            versionCode: 20,
+            size: '2.2 MB',
+            color: 'from-cyan-500 to-blue-600',
+            icon: 'image',
+            rating: '4.9',
+            downloads: '22.3K',
+            changelog: 'Kompres 90% ukuran foto tanpa pecah untuk upload dokumen.',
+            updatedAt: '4 hari lalu',
+            platform: 'HP'
+          },
+          {
+            id: 'app-7',
+            name: 'NusaTV Player STB',
+            pkg: 'com.kerehore.nusatv',
+            category: 'Hiburan',
+            version: '3.0.2',
+            versionCode: 30,
+            size: '6.8 MB',
+            color: 'from-violet-600 to-fuchsia-600',
+            icon: 'tv',
+            rating: '4.9',
+            downloads: '31.5K',
+            changelog: 'Dioptimalkan untuk remote Android Box & TV 4K. Navigasi D-Pad halus.',
+            updatedAt: 'Baru saja',
+            platform: 'TV & Box'
+          },
+          {
+            id: 'app-8',
+            name: 'Launcher TV Ringan',
+            pkg: 'com.kerehore.tvlauncher',
+            category: 'Utilitas',
+            version: '1.5.0',
+            versionCode: 15,
+            size: '2.5 MB',
+            color: 'from-sky-600 to-indigo-700',
+            icon: 'layout-grid',
+            rating: '4.9',
+            downloads: '19.4K',
+            changelog: 'Layar utama super ringan RAM 1GB dengan wallpaper pemandangan hidup.',
+            updatedAt: 'Kemarin',
+            platform: 'TV & Box'
+          }
+        ],
+        // appId -> installed versionCode (simulated local device installs)
+        installed: {
+          'app-1': 22, // intentionally outdated so user sees a real update notification immediately!
+          'app-2': 18,
+          'app-4': 13  // intentionally outdated
+        },
+        notifications: [
+          {
+            id: 'notif-1',
+            appId: 'app-1',
+            title: 'Update Tersedia: HematRAM Cleaner v2.4.0',
+            message: 'Pembersihan cache otomatis lebih cepat & ringan untuk RAM 2GB.',
+            time: 'Baru saja',
+            read: false
+          },
+          {
+            id: 'notif-2',
+            appId: 'app-4',
+            title: 'Update Tersedia: WiFi Radar Mini v1.4.0',
+            message: 'Deteksi sinyal terkuat sekitar & ping checker anti lag.',
+            time: '15 menit lalu',
+            read: false
+          }
+        ],
+        logs: [
+          `[${nowTime()}] SERVER: Kere Hore Activation Server v1.0 siap menerima koneksi.`,
+          `[${nowTime()}] APK: HematRAM Cleaner v2.4.0 dirilis -> notif dikirim ke klien.`,
+          `[${nowTime()}] AUTH: Perangkat KH-REDM-4B7Q menunggu persetujuan Admin.`
+        ]
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return Object.assign(defaultState(), parsed);
+        }
+      } catch (e) {}
+      return defaultState();
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function addLog(msg) {
+      state.logs.unshift(`[${nowTime()}] ${msg}`);
+      if (state.logs.length > 40) state.logs.pop();
+    }
+
+    function showToast(title, desc = '', type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const colors = {
+        info: 'border-sky-500 text-sky-600',
+        success: 'border-emerald-500 text-emerald-600',
+        warning: 'border-amber-500 text-amber-600',
+        update: 'border-rose-500 text-rose-600'
+      };
+      const icons = {
+        info: 'info',
+        success: 'check-circle-2',
+        warning: 'alert-triangle',
+        update: 'bell-ring'
+      };
+      const el = document.createElement('div');
+      el.className = `toast-enter pointer-events-auto glass-strong rounded-2xl p-3 border-l-4 ${colors[type] || colors.info} shadow-xl flex items-start gap-2.5`;
+      el.innerHTML = `
+        <i data-lucide="${icons[type] || 'info'}" class="w-4 h-4 shrink-0 mt-0.5"></i>
+        <div class="min-w-0">
+          <p class="text-xs font-bold leading-snug text-slate-900 dark-adapt">${escapeHtml(title)}</p>
+          ${desc ? `<p class="text-[11px] text-muted leading-snug mt-0.5">${escapeHtml(desc)}</p>` : ''}
+        </div>
+      `;
+      container.appendChild(el);
+      if (['cyber', 'samurai', 'joker', 'galaxy', 'lava', 'matrix', 'laut'].includes(state.theme)) {
+        const titleEl = el.querySelector('.dark-adapt');
+        if (titleEl) titleEl.style.color = '#f8fafc';
+      }
+      lucide.createIcons();
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateX(20px)';
+        el.style.transition = 'all 0.25s ease';
+        setTimeout(() => el.remove(), 260);
+      }, 3600);
+    }
+
+    function renderCustomAppIcon(app, sizeClass = 'w-14 h-14') {
+      const icons = {
+        'cpu': `<svg viewBox="0 0 48 48" class="w-8 h-8 drop-shadow">
+                  <rect x="13" y="13" width="22" height="22" rx="5" fill="rgba(255,255,255,0.22)" stroke="#fff" stroke-width="2.5"/>
+                  <path d="M25 17l-5 8h4l-1 6 5-8h-4l1-6z" fill="#fef08a"/>
+                  <path d="M18 9v4M24 9v4M30 9v4M18 35v4M24 35v4M30 35v4M9 18h4M9 24h4M9 30h4M35 18h4M35 24h4M35 30h4" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+                </svg>`,
+        'play-circle': `<svg viewBox="0 0 48 48" class="w-8 h-8 drop-shadow">
+                          <circle cx="24" cy="24" r="15" fill="rgba(255,255,255,0.2)" stroke="#fff" stroke-width="2.5"/>
+                          <path d="M20 17l13 7-13 7V17z" fill="#fff"/>
+                        </svg>`,
+        'notebook-pen': `<svg viewBox="0 0 48 48" class="w-8 h-8 drop-shadow">
+                           <rect x="12" y="9" width="24" height="30" rx="5" fill="rgba(255,255,255,0.2)" stroke="#fff" stroke-width="2.5"/>
+                           <path d="M18 19h12M18 25h9M18 31h6" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+                           <circle cx="32" cy="31" r="4" fill="#fef08a"/>
+                         </svg>`,
+        'wifi': `<svg viewBox="0 0 48 48" class="w-8 h-8 drop-shadow">
+                   <path d="M10 19a21 21 0 0 1 28 0M15 25a14 14 0 0 1 18 0M20 31a7 7 0 0 1 8 0" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/>
+                   <circle cx="24" cy="36" r="3" fill="#fef08a"/>
+                 </svg>`,
+        'gamepad-2': `<svg viewBox="0 0 48 48" class="w-8 h-8 drop-shadow">
+                        <rect x="8" y="16" width="32" height="17" rx="8.5" fill="rgba(255,255,255,0.22)" stroke="#fff" stroke-width="2.5"/>
+                        <path d="M17 21v7M13.5 24.5h7" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+                        <circle cx="31" cy="22.5" r="2" fill="#fef08a"/>
+                        <circle cx="34.5" cy="26.5" r="2" fill="#6ee7b7"/>
+                      </svg>`,
+        'image': `<svg viewBox="0 0 48 48" class="w-8 h-8 drop-shadow">
+                    <rect x="9" y="12" width="30" height="24" rx="5" fill="rgba(255,255,255,0.2)" stroke="#fff" stroke-width="2.5"/>
+                    <circle cx="18" cy="20" r="3.2" fill="#fef08a"/>
+                    <path d="M11 33l9-9 7 7 4-4 6 6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/>
+                  </svg>`,
+        'tv': `<svg viewBox="0 0 48 48" class="w-8 h-8 drop-shadow">
+                 <rect x="8" y="12" width="32" height="22" rx="4.5" fill="rgba(255,255,255,0.22)" stroke="#fff" stroke-width="2.5"/>
+                 <path d="M17 38h14M24 34v4" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+                 <path d="M21 18l9 5-9 5V18z" fill="#fef08a"/>
+               </svg>`,
+        'layout-grid': `<svg viewBox="0 0 48 48" class="w-8 h-8 drop-shadow">
+                          <rect x="10" y="10" width="12" height="12" rx="3.5" fill="#fff"/>
+                          <rect x="26" y="10" width="12" height="12" rx="3.5" fill="rgba(255,255,255,0.65)"/>
+                          <rect x="10" y="26" width="12" height="12" rx="3.5" fill="rgba(255,255,255,0.65)"/>
+                          <rect x="26" y="26" width="12" height="12" rx="3.5" fill="#fef08a"/>
+                        </svg>`
+      };
+      const inner = icons[app.icon] || `<i data-lucide="${app.icon || 'package'}" class="w-7 h-7"></i>`;
+      return `<div class="${sizeClass} icon-gloss rounded-2xl bg-gradient-to-br ${app.color} text-white flex items-center justify-center shrink-0">${inner}</div>`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function copyText(text, label = 'Teks') {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(`${label} disalin!`, text, 'success');
+        }).catch(() => fallbackCopy(text, label));
+      } else {
+        fallbackCopy(text, label);
+      }
+    }
+
+    function fallbackCopy(text, label) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(`${label} disalin!`, text, 'success');
+      } catch (e) {
+        showToast('Gagal menyalin', text, 'warning');
+      }
+      ta.remove();
+    }
+
+    function getCurrentDevice() {
+      let dev = state.devices.find(d => d.id === state.currentDeviceId);
+      if (!dev) {
+        dev = { id: state.currentDeviceId, label: 'Perangkat Ini (Browser)', status: 'pending', tier: 'KERE-HORE', requestedAt: 'Baru saja' };
+        state.devices.unshift(dev);
+      }
+      return dev;
+    }
+
+    function getAvailableUpdates() {
+      return state.apks.filter(app => {
+        const instCode = state.installed[app.id];
+        return instCode !== undefined && app.versionCode > instCode;
+      });
+    }
+
+    // =========================================================================
+    // 3. THEME & VIEW SWITCHING
+    // =========================================================================
+    function applyTheme(theme) {
+      const valid = ['cyber', 'samurai', 'joker', 'animasi', 'siang', 'galaxy', 'lava', 'matrix', 'laut'];
+      if (!valid.includes(theme)) theme = 'cyber';
+      currentTheme = theme;
+      state.theme = theme;
+      document.body.classList.remove('theme-cyber', 'theme-samurai', 'theme-joker', 'theme-animasi', 'theme-siang', 'theme-galaxy', 'theme-lava', 'theme-matrix', 'theme-laut');
+      document.body.classList.add(`theme-${theme}`);
+      ctx.clearRect(0, 0, cw, ch);
+      document.querySelectorAll('.theme-btn').forEach(btn => {
+        const active = btn.dataset.theme === theme;
+        const isPill = btn.classList.contains('rounded-full');
+        if (isPill) {
+          const activeClass = theme === 'cyber' ? 'bg-cyan-500 text-slate-950 shadow-lg ring-2 ring-fuchsia-400/70'
+            : theme === 'samurai' ? 'bg-rose-600 text-white shadow-lg ring-2 ring-amber-300/70'
+            : theme === 'joker' ? 'bg-lime-500 text-slate-950 shadow-lg ring-2 ring-purple-400/70'
+            : theme === 'galaxy' ? 'bg-indigo-600 text-white shadow-lg ring-2 ring-purple-300/70'
+            : theme === 'lava' ? 'bg-orange-600 text-white shadow-lg ring-2 ring-yellow-300/70'
+            : theme === 'matrix' ? 'bg-emerald-500 text-slate-950 shadow-lg ring-2 ring-green-300/70'
+            : theme === 'laut' ? 'bg-cyan-600 text-white shadow-lg ring-2 ring-sky-300/70'
+            : 'bg-sky-600 text-white shadow-lg';
+          btn.className = active
+            ? `theme-btn px-3 py-1 rounded-full text-[11px] font-bold transition shrink-0 ${activeClass}`
+            : 'theme-btn px-3 py-1 rounded-full text-[11px] font-bold transition shrink-0 glass hover:bg-white/25';
+        } else {
+          btn.className = active
+            ? 'theme-btn px-2 py-1 rounded-lg text-[11px] font-bold bg-white text-slate-900 shadow-sm transition'
+            : 'theme-btn px-2 py-1 rounded-lg text-[11px] font-bold transition hover:bg-white/25';
+        }
+      });
+      const labels = { cyber: 'Cyber', samurai: 'Samurai', joker: 'Joker', animasi: 'Animasi', siang: 'Gunung', galaxy: 'Galaxy', lava: 'Lava', matrix: 'Matrix', laut: 'Laut' };
+      const mBtn = document.getElementById('btnMobileTheme');
+      if (mBtn) {
+        mBtn.innerHTML = `<i data-lucide="palette" class="w-4 h-4"></i><span>${labels[theme] || 'Tema'}</span>`;
+      }
+      saveState();
+      lucide.createIcons();
+    }
+
+    function setView() {
+      const vs = document.getElementById('viewStore');
+      if (vs) vs.classList.remove('hidden');
+      saveState();
+      renderAll();
+    }
+
+    // =========================================================================
+    // 4. RENDERING
+    // =========================================================================
+    function renderHeader() {
+      const dev = getCurrentDevice();
+      const dot = document.getElementById('statusDot');
+      const txt = document.getElementById('headerStatusText');
+      if (dev.status === 'active') {
+        dot.className = 'inline-block w-1.5 h-1.5 rounded-full bg-emerald-500';
+        txt.textContent = `Aktif • ${dev.tier}`;
+      } else if (dev.status === 'blocked') {
+        dot.className = 'inline-block w-1.5 h-1.5 rounded-full bg-rose-500';
+        txt.textContent = 'Diblokir Admin';
+      } else {
+        dot.className = 'inline-block w-1.5 h-1.5 rounded-full bg-amber-500';
+        txt.textContent = 'Menunggu Aktivasi';
+      }
+
+      document.getElementById('pillDeviceId').textContent = dev.id;
+      document.getElementById('gateDeviceId').textContent = dev.id;
+
+      const unread = state.notifications.filter(n => !n.read).length;
+      const badge = document.getElementById('notifBadge');
+      if (unread > 0) {
+        badge.textContent = unread > 9 ? '9+' : String(unread);
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    function renderStore() {
+      const dev = getCurrentDevice();
+      const gate = document.getElementById('activationGate');
+      const content = document.getElementById('storeContent');
+
+      if (dev.status !== 'active') {
+        gate.classList.remove('hidden');
+        content.classList.add('hidden');
+        const note = document.getElementById('requestStatusNote');
+        if (dev.status === 'blocked') {
+          note.textContent = 'Perangkat ini sedang diblokir oleh Admin. Buka Server Admin untuk mengaktifkan kembali.';
+          note.classList.remove('hidden');
+        } else if (dev.requested) {
+          note.textContent = 'Permintaan aktivasi sudah terkirim ke Server Admin! Klik "Buka Server Admin" untuk menyetujui.';
+          note.classList.remove('hidden');
+        } else {
+          note.classList.add('hidden');
+        }
+        return;
+      }
+
+      gate.classList.add('hidden');
+      content.classList.remove('hidden');
+
+      const updates = getAvailableUpdates();
+      const banner = document.getElementById('updateBanner');
+      if (updates.length > 0) {
+        banner.classList.remove('hidden');
+        document.getElementById('updateBannerTitle').textContent = `${updates.length} Pembaruan APK Tersedia!`;
+        document.getElementById('updateBannerDesc').textContent = updates.map(u => `${u.name} (v${u.version})`).join(', ');
+      } else {
+        banner.classList.add('hidden');
+      }
+
+      document.getElementById('statTotalApps').textContent = String(state.apks.length);
+      document.getElementById('statInstalledApps').textContent = String(Object.keys(state.installed).length);
+      document.getElementById('statUpdatesCount').textContent = String(updates.length);
+      document.getElementById('statLicenseName').textContent = dev.tier;
+
+      // Categories
+      const cats = ['Semua', 'Update', 'TV & Box', ...Array.from(new Set(state.apks.map(a => a.category)))];
+      const catBar = document.getElementById('categoryBar');
+      catBar.innerHTML = cats.map(c => {
+        const active = state.selectedCategory === c;
+        const countBadge = c === 'Update' && updates.length > 0 ? ` (${updates.length})` : '';
+        return `<button type="button" data-cat="${escapeHtml(c)}" class="cat-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition shrink-0 ${active ? 'bg-sky-600 text-white shadow' : 'glass hover:bg-white/60'}">${escapeHtml(c)}${countBadge}</button>`;
+      }).join('');
+      catBar.querySelectorAll('.cat-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedCategory = btn.dataset.cat;
+          renderStore();
+        });
+      });
+
+      // Filtered APKs
+      const q = state.searchQuery.trim().toLowerCase();
+      const filtered = state.apks.filter(app => {
+        if (state.selectedCategory === 'Update') {
+          const ic = state.installed[app.id];
+          if (ic === undefined || app.versionCode <= ic) return false;
+        } else if (state.selectedCategory === 'TV & Box') {
+          if (app.platform !== 'TV & Box') return false;
+        } else if (state.selectedCategory !== 'Semua' && app.category !== state.selectedCategory) {
+          return false;
+        }
+        if (q) {
+          return app.name.toLowerCase().includes(q) || app.pkg.toLowerCase().includes(q) || app.category.toLowerCase().includes(q);
+        }
+        return true;
+      });
+
+      const grid = document.getElementById('appGrid');
+      const empty = document.getElementById('emptyApps');
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      grid.innerHTML = filtered.map(app => {
+        const instCode = state.installed[app.id];
+        const isInstalled = instCode !== undefined;
+        const hasUpdate = isInstalled && app.versionCode > instCode;
+        const actionBtn = hasUpdate
+          ? `<button type="button" data-action="update" data-id="${app.id}" class="app-action px-3.5 py-2 rounded-xl bg-rose-500 hover:bg-rose-600 text-white text-xs font-bold shadow transition flex items-center gap-1.5">
+               <i data-lucide="arrow-up-circle" class="w-3.5 h-3.5"></i> Update
+             </button>`
+          : isInstalled
+            ? `<button type="button" data-action="open" data-id="${app.id}" class="app-action px-3.5 py-2 rounded-xl bg-emerald-500/15 text-emerald-700 hover:bg-emerald-500/25 text-xs font-bold transition flex items-center gap-1.5">
+                 <i data-lucide="check" class="w-3.5 h-3.5"></i> Terpasang
+               </button>`
+            : `<button type="button" data-action="install" data-id="${app.id}" class="app-action px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow transition flex items-center gap-1.5">
+                 <i data-lucide="download" class="w-3.5 h-3.5"></i> Install
+               </button>`;
+
+        const isTvApp = app.platform === 'TV & Box';
+        return `
+          <article tabindex="0" class="tv-focusable glass rounded-2xl p-4 flex flex-col justify-between gap-3 hover:translate-y-[-2px] transition duration-200 ${hasUpdate ? 'ring-2 ring-rose-400/70' : ''}">
+            <div class="flex items-start gap-3">
+              <div class="cursor-pointer app-detail-trigger" data-id="${app.id}">
+                ${renderCustomAppIcon(app, 'w-14 h-14')}
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <h3 class="tv-card-title text-sm font-extrabold truncate cursor-pointer hover:underline app-detail-trigger" data-id="${app.id}">${escapeHtml(app.name)}</h3>
+                  ${hasUpdate ? '<span class="px-1.5 py-0.5 rounded-full bg-rose-500 text-white text-[9px] font-bold uppercase">Update</span>' : ''}
+                  ${isTvApp ? '<span class="px-1.5 py-0.5 rounded-full bg-violet-500/20 text-violet-700 text-[9px] font-bold uppercase">TV/Box</span>' : ''}
+                </div>
+                <p class="text-[11px] text-muted truncate">${escapeHtml(app.category)} • v${escapeHtml(app.version)} • ${escapeHtml(app.size)}</p>
+                <div class="flex items-center gap-2 text-[11px] text-muted mt-0.5">
+                  <span class="inline-flex items-center gap-0.5 font-semibold text-amber-600">
+                    <i data-lucide="star" class="w-3 h-3 fill-amber-400 text-amber-400"></i>${escapeHtml(app.rating || '4.8')}
+                  </span>
+                  <span>• ${escapeHtml(app.downloads || '1K+')}</span>
+                </div>
+              </div>
+            </div>
+            <p class="text-[11px] text-muted line-clamp-2 leading-relaxed">${escapeHtml(app.changelog || 'Siap diunduh dari Server Kere Hore.')}</p>
+            <div id="prog-${app.id}" class="hidden w-full h-1.5 bg-black/10 rounded-full overflow-hidden">
+              <div class="h-full bg-sky-500 transition-all duration-150" style="width:0%"></div>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-1 border-t border-slate-400/15">
+              <button type="button" class="text-[11px] font-semibold text-sky-600 hover:underline app-detail-trigger" data-id="${app.id}">Detail &amp; Log</button>
+              ${actionBtn}
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.app-action').forEach(btn => {
+        btn.addEventListener('click', () => handleAppAction(btn.dataset.id, btn.dataset.action));
+      });
+      grid.querySelectorAll('.app-detail-trigger').forEach(el => {
+        el.addEventListener('click', () => openAppDetail(el.dataset.id));
+      });
+    }
+
+    function handleAppAction(appId, action) {
+      const app = state.apks.find(a => a.id === appId);
+      if (!app) return;
+      if (action === 'open') {
+        openAppDetail(appId);
+        return;
+      }
+      const progWrap = document.getElementById(`prog-${appId}`);
+      const bar = progWrap ? progWrap.querySelector('div') : null;
+      if (progWrap && bar) {
+        progWrap.classList.remove('hidden');
+        let pct = 10;
+        bar.style.width = `${pct}%`;
+        const timer = setInterval(() => {
+          pct += 25 + Math.floor(Math.random() * 20);
+          if (pct >= 100) {
+            pct = 100;
+            bar.style.width = '100%';
+            clearInterval(timer);
+            setTimeout(() => {
+              state.installed[appId] = app.versionCode;
+              state.notifications.forEach(n => { if (n.appId === appId) n.read = true; });
+              addLog(`INSTALL: ${app.name} v${app.version} berhasil dipasang di ${state.currentDeviceId}.`);
+              saveState();
+              showToast(action === 'update' ? 'Update Berhasil!' : 'Berhasil Terpasang!', `${app.name} kini di versi v${app.version}`, 'success');
+              renderAll();
+            }, 220);
+          } else {
+            bar.style.width = `${pct}%`;
+          }
+        }, 160);
+      } else {
+        state.installed[appId] = app.versionCode;
+        saveState();
+        renderAll();
+      }
+    }
+
+    function openAppDetail(appId) {
+      const app = state.apks.find(a => a.id === appId);
+      if (!app) return;
+      const instCode = state.installed[app.id];
+      const hasUpdate = instCode !== undefined && app.versionCode > instCode;
+      const modal = document.getElementById('appDetailModal');
+      const box = document.getElementById('appDetailContent');
+      box.innerHTML = `
+        <div class="flex items-start justify-between gap-3">
+          <div class="flex items-center gap-3">
+${renderCustomAppIcon(app, 'w-16 h-16')}
+            <div>
+              <h3 class="text-base font-extrabold">${escapeHtml(app.name)}</h3>
+              <p class="text-[11px] font-mono text-muted">${escapeHtml(app.pkg)}</p>
+            </div>
+          </div>
+          <button id="btnCloseDetail" type="button" class="w-8 h-8 rounded-lg hover:bg-black/10 flex items-center justify-center">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <div class="grid grid-cols-3 gap-2 text-center text-xs">
+          <div class="rounded-xl bg-black/5 p-2">
+            <p class="font-bold">v${escapeHtml(app.version)}</p>
+            <p class="text-[10px] text-muted">Versi</p>
+          </div>
+          <div class="rounded-xl bg-black/5 p-2">
+            <p class="font-bold">${escapeHtml(app.size)}</p>
+            <p class="text-[10px] text-muted">Ukuran</p>
+          </div>
+          <div class="rounded-xl bg-black/5 p-2">
+            <p class="font-bold">${escapeHtml(app.category)}</p>
+            <p class="text-[10px] text-muted">Kategori</p>
+          </div>
+        </div>
+        <div class="space-y-1">
+          <p class="text-xs font-bold">Catatan Pembaruan</p>
+          <p class="text-xs text-muted leading-relaxed bg-black/5 rounded-xl p-3">${escapeHtml(app.changelog || 'Tidak ada catatan rilis.')}</p>
+        </div>
+        <div class="flex items-center justify-between gap-2 pt-1">
+          ${instCode !== undefined ? `<button id="btnUninstallDetail" type="button" class="px-3.5 py-2 rounded-xl bg-rose-500/15 text-rose-700 hover:bg-rose-500/25 text-xs font-bold transition">Hapus</button>` : '<span></span>'}
+          <button id="btnActionDetail" type="button" class="px-5 py-2 rounded-xl ${hasUpdate ? 'bg-rose-500 hover:bg-rose-600' : 'bg-sky-600 hover:bg-sky-700'} text-white text-xs font-bold shadow transition">
+            ${hasUpdate ? `Update ke v${escapeHtml(app.version)}` : (instCode !== undefined ? 'Install Ulang' : 'Install APK')}
+          </button>
+        </div>
+      `;
+      modal.classList.remove('hidden');
+      lucide.createIcons();
+      document.getElementById('btnCloseDetail').addEventListener('click', () => modal.classList.add('hidden'));
+      document.getElementById('btnActionDetail').addEventListener('click', () => {
+        modal.classList.add('hidden');
+        handleAppAction(app.id, hasUpdate ? 'update' : 'install');
+      });
+      const unBtn = document.getElementById('btnUninstallDetail');
+      if (unBtn) {
+        unBtn.addEventListener('click', () => {
+          delete state.installed[app.id];
+          addLog(`UNINSTALL: ${app.name} dihapus dari ${state.currentDeviceId}.`);
+          saveState();
+          modal.classList.add('hidden');
+          showToast('Aplikasi dihapus', app.name, 'info');
+          renderAll();
+        });
+      }
+    }
+
+    function renderAdmin() {}
+
+    function renderNotifications() {
+      const list = document.getElementById('notifList');
+      if (state.notifications.length === 0) {
+        list.innerHTML = `<p class="text-xs text-muted text-center py-8">Belum ada notifikasi update.</p>`;
+        return;
+      }
+      list.innerHTML = state.notifications.map(n => `
+        <div class="rounded-2xl p-3 border ${n.read ? 'bg-black/5 border-transparent' : 'bg-rose-500/10 border-rose-400/40'} space-y-1">
+          <div class="flex items-start justify-between gap-2">
+            <p class="text-xs font-extrabold leading-snug">${escapeHtml(n.title)}</p>
+            <span class="text-[10px] text-muted shrink-0">${escapeHtml(n.time)}</span>
+          </div>
+          <p class="text-[11px] text-muted leading-snug">${escapeHtml(n.message)}</p>
+          ${n.appId ? `<button type="button" data-appid="${n.appId}" class="notif-open-app mt-1 inline-flex items-center gap-1 text-[11px] font-bold text-rose-600 hover:underline">Lihat &amp; Update →</button>` : ''}
+        </div>
+      `).join('');
+      list.querySelectorAll('.notif-open-app').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.getElementById('notifModal').classList.add('hidden');
+          setView('store');
+          openAppDetail(btn.dataset.appid);
+        });
+      });
+    }
+
+    function renderAll() {
+      renderHeader();
+      renderStore();
+      renderAdmin();
+      renderNotifications();
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 5. SERVER ONLINE & EVENTS
+    // =========================================================================
+    // Wire Event Listeners (Standalone App Store)
+    document.querySelectorAll('.theme-btn').forEach(btn => {
+      btn.addEventListener('click', () => applyTheme(btn.dataset.theme));
+    });
+    document.getElementById('btnMobileTheme').addEventListener('click', () => {
+      const order = ['cyber', 'samurai', 'joker', 'animasi', 'siang', 'galaxy', 'lava', 'matrix', 'laut'];
+      const next = order[(order.indexOf(currentTheme) + 1) % order.length];
+      applyTheme(next);
+    });
+
+    // Online Server URL Configuration & Live Sync
+    function updateServerBadge() {
+      const dot = document.getElementById('serverConnDot');
+      const lbl = document.getElementById('serverConnLabel');
+      const url = (state.serverUrl || '').trim();
+      if (url) {
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
+        try { lbl.textContent = new URL(url).hostname; } catch { lbl.textContent = 'Server Online'; }
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-amber-400';
+        lbl.textContent = 'Atur Server';
+      }
+    }
+
+    function openServerModal() {
+      document.getElementById('inputServerUrl').value = state.serverUrl || '';
+      document.getElementById('serverConfigStatus').classList.add('hidden');
+      document.getElementById('serverConfigModal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    async function syncWithOnlineServer(url) {
+      const clean = url.replace(/\/+$/, '');
+      const statusEl = document.getElementById('serverConfigStatus');
+      statusEl.classList.remove('hidden');
+      if (!clean.startsWith('https://')) {
+        statusEl.textContent = 'Gunakan URL berawalan https:// agar aman & bisa dihubungi dari browser.';
+        return false;
+      }
+      statusEl.textContent = 'Menghubungi server online...';
+      try {
+        const res = await fetch(`${clean}/api/apks`, { method: 'GET' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        state.serverUrl = clean;
+        if (Array.isArray(data.apks)) {
+          state.apks = data.apks.map((a, idx) => Object.assign({
+            color: ['from-sky-500 to-cyan-500','from-emerald-500 to-teal-600','from-amber-500 to-orange-500','from-indigo-500 to-purple-600'][idx % 4],
+            icon: a.category === 'Hiburan' ? 'tv' : 'package',
+            rating: '4.9',
+            downloads: 'Online',
+            platform: 'TV & Box'
+          }, a));
+        }
+        if (Array.isArray(data.notifications)) {
+          state.notifications = data.notifications.map(n => Object.assign({ time: 'Online', read: false }, n));
+        }
+        // Check activation status for this device
+        try {
+          const dRes = await fetch(`${clean}/api/devices/${encodeURIComponent(state.currentDeviceId)}/status`);
+          if (dRes.ok) {
+            const dData = await dRes.json();
+            if (dData.device) {
+              const dev = getCurrentDevice();
+              dev.status = dData.device.status;
+              dev.tier = dData.device.tier || dev.tier;
+            }
+          }
+        } catch (_) {}
+        saveState();
+        updateServerBadge();
+        renderAll();
+        statusEl.textContent = `Terhubung! ${state.apks.length} APK dimuat dari server.`;
+        showToast('Server Online Terhubung', clean, 'success');
+        return true;
+      } catch (err) {
+        statusEl.textContent = `Gagal terhubung ke server (${err.message || 'tidak terjangkau'}). Tetap memakai Mode Demo Lokal.`;
+        showToast('Gagal Koneksi Server', 'Pastikan URL https:// aktif & CORS diizinkan.', 'warning');
+        return false;
+      }
+    }
+
+    document.getElementById('btnOpenServerConfig').addEventListener('click', openServerModal);
+    document.getElementById('btnGateServerConfig').addEventListener('click', openServerModal);
+    document.getElementById('btnCloseServerConfig').addEventListener('click', () => {
+      document.getElementById('serverConfigModal').classList.add('hidden');
+    });
+    document.getElementById('btnUseDemoMode').addEventListener('click', () => {
+      state.serverUrl = '';
+      saveState();
+      updateServerBadge();
+      document.getElementById('serverConfigModal').classList.add('hidden');
+      showToast('Mode Demo Lokal Aktif', 'Menampilkan data simulasi bawaan.', 'info');
+    });
+    document.getElementById('formServerConfig').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const val = document.getElementById('inputServerUrl').value.trim();
+      if (!val) {
+        state.serverUrl = '';
+        saveState();
+        updateServerBadge();
+        document.getElementById('serverConfigModal').classList.add('hidden');
+        return;
+      }
+      const ok = await syncWithOnlineServer(val);
+      if (ok) {
+        setTimeout(() => document.getElementById('serverConfigModal').classList.add('hidden'), 650);
+      }
+    });
+
+    document.getElementById('btnCopyDeviceId').addEventListener('click', () => copyText(state.currentDeviceId, 'ID Perangkat'));
+    document.getElementById('btnRequestActivation').addEventListener('click', () => {
+      const dev = getCurrentDevice();
+      dev.status = 'pending';
+      dev.requested = true;
+      addLog(`REQUEST: ${dev.id} meminta aktivasi ke Admin.`);
+      saveState();
+      showToast('Request Terkirim', 'Buka Server Admin untuk menyetujui aktivasi.', 'info');
+      renderAll();
+    });
+
+
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      state.searchQuery = e.target.value;
+      renderStore();
+    });
+
+    document.getElementById('btnCheckUpdates').addEventListener('click', async () => {
+      if (state.serverUrl) { await syncWithOnlineServer(state.serverUrl); }
+      const updates = getAvailableUpdates();
+      if (updates.length > 0) {
+        showToast(`${updates.length} Update Ditemukan!`, updates.map(u => `${u.name} v${u.version}`).join(', '), 'update');
+      } else {
+        showToast('Semua Sudah Terbaru', 'Tidak ada pembaruan APK saat ini.', 'success');
+      }
+    });
+
+    document.getElementById('btnUpdateAll').addEventListener('click', () => {
+      const updates = getAvailableUpdates();
+      updates.forEach(u => {
+        state.installed[u.id] = u.versionCode;
+        state.notifications.forEach(n => { if (n.appId === u.id) n.read = true; });
+      });
+      if (updates.length > 0) {
+        addLog(`UPDATE ALL: ${updates.length} APK diperbarui di ${state.currentDeviceId}.`);
+        saveState();
+        showToast('Semua APK Terupdate!', `${updates.length} aplikasi sudah versi terbaru.`, 'success');
+        renderAll();
+      }
+    });
+
+    document.getElementById('btnNotif').addEventListener('click', () => {
+      document.getElementById('notifModal').classList.remove('hidden');
+      renderNotifications();
+      lucide.createIcons();
+    });
+    document.getElementById('btnOpenNotifFromBanner').addEventListener('click', () => {
+      document.getElementById('notifModal').classList.remove('hidden');
+      renderNotifications();
+      lucide.createIcons();
+    });
+    document.getElementById('btnCloseNotif').addEventListener('click', () => {
+      document.getElementById('notifModal').classList.add('hidden');
+    });
+    document.getElementById('btnMarkAllRead').addEventListener('click', () => {
+      state.notifications.forEach(n => n.read = true);
+      saveState();
+      renderHeader();
+      renderNotifications();
+      showToast('Semua notifikasi dibaca', '', 'info');
+    });
+
+    // =========================================================================
+    // 6. ANDROID BOX & ANDROID TV MODE (D-PAD REMOTE NAVIGATION)
+    // =========================================================================
+    let tvFocusIdx = -1;
+
+    function applyTvMode(enabled) {
+      state.tvMode = Boolean(enabled);
+      document.body.classList.toggle('mode-tv', state.tvMode);
+      const btn = document.getElementById('btnTvMode');
+      if (state.tvMode) {
+        btn.className = 'px-2.5 h-9 rounded-xl bg-sky-600 text-white flex items-center gap-1.5 text-[11px] font-bold shadow-lg ring-2 ring-sky-300 transition shrink-0';
+        btn.innerHTML = `<i data-lucide="tv" class="w-4 h-4"></i><span class="hidden lg:inline">TV Aktif</span>`;
+      } else {
+        btn.className = 'px-2.5 h-9 rounded-xl glass-strong flex items-center gap-1.5 text-[11px] font-bold hover:scale-105 transition shrink-0';
+        btn.innerHTML = `<i data-lucide="tv" class="w-4 h-4 text-sky-600"></i><span class="hidden lg:inline">Mode TV</span>`;
+      }
+      saveState();
+      lucide.createIcons();
+    }
+
+    document.getElementById('btnTvMode').addEventListener('click', () => {
+      applyTvMode(!state.tvMode);
+      showToast(
+        state.tvMode ? 'Mode Android TV / Box Aktif!' : 'Mode HP / Desktop Aktif',
+        state.tvMode ? 'Gunakan tombol panah (▲▼◀▶) & Enter di remote/keyboard.' : 'Tampilan kembali ke mode standar.',
+        'info'
+      );
+    });
+
+    document.addEventListener('keydown', (e) => {
+      const tag = (document.activeElement && document.activeElement.tagName) || '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+
+      if (e.key === 'Escape') {
+        document.getElementById('notifModal').classList.add('hidden');
+        document.getElementById('appDetailModal').classList.add('hidden');
+        document.getElementById('serverConfigModal').classList.add('hidden');
+        return;
+      }
+
+      if (!state.tvMode) return;
+      const cards = Array.from(document.querySelectorAll('#appGrid .tv-focusable'));
+      if (cards.length === 0) return;
+
+      if (['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp'].includes(e.key)) {
+        e.preventDefault();
+        if (tvFocusIdx < 0) {
+          tvFocusIdx = 0;
+        } else if (e.key === 'ArrowRight') {
+          tvFocusIdx = (tvFocusIdx + 1) % cards.length;
+        } else if (e.key === 'ArrowLeft') {
+          tvFocusIdx = (tvFocusIdx - 1 + cards.length) % cards.length;
+        } else {
+          const cols = window.innerWidth >= 1024 ? 3 : (window.innerWidth >= 640 ? 2 : 1);
+          const step = e.key === 'ArrowDown' ? cols : -cols;
+          tvFocusIdx = Math.max(0, Math.min(cards.length - 1, tvFocusIdx + step));
+        }
+        cards.forEach((c, idx) => c.classList.toggle('tv-focused', idx === tvFocusIdx));
+        cards[tvFocusIdx].focus();
+        cards[tvFocusIdx].scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      } else if (e.key === 'Enter' && tvFocusIdx >= 0 && cards[tvFocusIdx]) {
+        const trigger = cards[tvFocusIdx].querySelector('.app-detail-trigger');
+        if (trigger) trigger.click();
+      }
+    });
+
+    // Full Scenery Preview Toggle (hide/show cards to admire live mountains & clouds)
+    let sceneryOnly = false;
+    document.getElementById('btnSceneryOnly').addEventListener('click', () => {
+      sceneryOnly = !sceneryOnly;
+      const mainEl = document.querySelector('main');
+      mainEl.style.transition = 'opacity 0.3s ease';
+      mainEl.style.opacity = sceneryOnly ? '0' : '1';
+      mainEl.style.pointerEvents = sceneryOnly ? 'none' : 'auto';
+      const btn = document.getElementById('btnSceneryOnly');
+      btn.className = sceneryOnly
+        ? 'w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center shadow-lg ring-2 ring-emerald-300 transition shrink-0'
+        : 'w-9 h-9 rounded-xl glass-strong flex items-center justify-center hover:scale-105 transition shrink-0';
+      showToast(
+        sceneryOnly ? 'Mode Pemandangan Penuh' : 'Antarmuka Ditampilkan',
+        sceneryOnly ? 'Klik ikon gunung lagi untuk kembali ke App Store.' : 'Semua menu siap digunakan.',
+        'info'
+      );
+    });
+
+    // Init
+    applyTvMode(state.tvMode || false);
+    applyTheme(state.theme || 'cyber');
+    updateServerBadge();
+    setView(state.activeView || 'store');
+  </script>
+
+</body>
+</html>
