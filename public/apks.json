@@ -1,5 +1,15 @@
 [
   {
+    "id": "apk-iontv",
+    "name": "iontv",
+    "version": "1.0",
+    "pkg": "",
+    "file": "iontv.apk",
+    "size": 8213756,
+    "url": "https://storekerehore.gtcbox.my.id/public/apks/iontv.apk",
+    "updatedAt": "2026-12-30 16:01"
+  },
+  {
     "id": "apk-faaetv-1-26-25-com-faae-faaetv",
     "name": "FaaeTV 1.26.25 (com.faae.faaetv)",
     "version": "1.0",
