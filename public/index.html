@@ -2610,6 +2610,8 @@ ${renderCustomAppIcon(app, 'w-16 h-16')}
 <!-- Mode Super Ringan (Tanpa Canvas) + D-Pad ke Pengaturan -->
 <style>
   canvas { display: none !important; }
+  header { position: fixed !important; top: 0; left: 0; right: 0; z-index: 40; }
+main { padding-top: 62px !important; }
   body {
     background: radial-gradient(circle at top right, #1d4ed8 0%, #0f172a 42%, #020617 100%) fixed !important;
     min-height: 100vh;
@@ -2707,7 +2709,7 @@ ${renderCustomAppIcon(app, 'w-16 h-16')}
     }
 
     var ai = actions.indexOf(active);
-    if (ai !== -1 && isUp && ai < getCols() && btnSet) {
+   if (ai !== -1 && isUp && ai < 4 && btnSet) {
       e.preventDefault(); e.stopImmediatePropagation();
       btnSet.focus();
       window.scrollTo(0, 0);
