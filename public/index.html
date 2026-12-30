@@ -2644,8 +2644,8 @@ ${renderCustomAppIcon(app, 'w-16 h-16')}
   document.querySelectorAll('canvas').forEach(function (c) { c.style.display = 'none'; });
   window.requestAnimationFrame = function () { return 0; };
 
-  function visible(el) {
-    return el && el.offsetParent !== null;
+function visible(el) {
+    return !!(el && el.getClientRects().length > 0);
   }
 
   function getRows() {
