@@ -2607,11 +2607,11 @@ ${renderCustomAppIcon(app, 'w-16 h-16')}
   }, true);
 })();
 </script>
-<!-- Mode Super Ringan (Tanpa Canvas) + D-Pad ke Pengaturan -->
+<!-- Mode Super Ringan + D-Pad Lengkap Ala Play Store TV -->
 <style>
   canvas { display: none !important; }
   header { position: fixed !important; top: 0; left: 0; right: 0; z-index: 40; }
-main { padding-top: 62px !important; }
+  main { padding-top: 62px !important; }
   body {
     background: radial-gradient(circle at top right, #1d4ed8 0%, #0f172a 42%, #020617 100%) fixed !important;
     min-height: 100vh;
@@ -2623,10 +2623,14 @@ main { padding-top: 62px !important; }
   }
   .glass { background: rgba(15, 23, 42, 0.78) !important; }
   .glass-strong { background: rgba(15, 23, 42, 0.92) !important; }
-  #appGrid .app-action, button { transition: none !important; }
-  #appGrid .app-action:focus,
-  #khBtnSettings:focus,
+  #appGrid .app-action, button, input { transition: none !important; }
   #btnNotif:focus,
+  #khBtnSettings:focus,
+  #updateBanner button:focus,
+  #searchInput:focus,
+  #btnCheckUpdates:focus,
+  #categoryBar button:focus,
+  #appGrid .app-action:focus,
   #khSettingsModal button:focus {
     outline: 3px solid #facc15 !important;
     outline-offset: 2px;
@@ -2640,11 +2644,43 @@ main { padding-top: 62px !important; }
   document.querySelectorAll('canvas').forEach(function (c) { c.style.display = 'none'; });
   window.requestAnimationFrame = function () { return 0; };
 
-  function getActionBtns() {
-    return Array.from(document.querySelectorAll('#appGrid .app-action'));
+  function visible(el) {
+    return el && el.offsetParent !== null;
   }
-  function getCols() {
-    return window.innerWidth >= 900 ? 4 : (window.innerWidth >= 600 ? 3 : 2);
+
+  function getRows() {
+    var rows = [];
+    var rHeader = [document.getElementById('btnNotif'), document.getElementById('khBtnSettings')].filter(visible);
+    if (rHeader.length) rows.push(rHeader);
+
+    var upd = document.getElementById('updateBanner');
+    if (upd && !upd.classList.contains('hidden')) {
+      var rUpd = Array.from(upd.querySelectorAll('button')).filter(visible);
+      if (rUpd.length) rows.push(rUpd);
+    }
+
+    var rTool = [document.getElementById('searchInput'), document.getElementById('btnCheckUpdates')].filter(visible);
+    if (rTool.length) rows.push(rTool);
+
+    var catBar = document.getElementById('categoryBar');
+    if (catBar) {
+      var rCat = Array.from(catBar.querySelectorAll('button')).filter(visible);
+      if (rCat.length) rows.push(rCat);
+    }
+
+    var actions = Array.from(document.querySelectorAll('#appGrid .app-action')).filter(visible);
+    for (var i = 0; i < actions.length; i += 4) {
+      rows.push(actions.slice(i, i + 4));
+    }
+    return rows;
+  }
+
+  function findPos(rows, el) {
+    for (var r = 0; r < rows.length; r++) {
+      var c = rows[r].indexOf(el);
+      if (c !== -1) return { r: r, c: c };
+    }
+    return null;
   }
 
   window.addEventListener('keydown', function (e) {
@@ -2658,9 +2694,7 @@ main { padding-top: 62px !important; }
 
     var modal = document.getElementById('khSettingsModal');
     if (modal && !modal.classList.contains('hidden')) {
-      var mBtns = Array.from(modal.querySelectorAll('button')).filter(function (b) {
-        return b.offsetParent !== null;
-      });
+      var mBtns = Array.from(modal.querySelectorAll('button')).filter(visible);
       if (!mBtns.length) return;
       var mi = mBtns.indexOf(document.activeElement);
       if (isRight || isDown) {
@@ -2676,43 +2710,57 @@ main { padding-top: 62px !important; }
       return;
     }
 
-    var btnSet = document.getElementById('khBtnSettings');
-    var btnNotif = document.getElementById('btnNotif');
-    var actions = getActionBtns();
+    if (document.querySelector('#notifModal:not(.hidden), #appDetailModal:not(.hidden), #serverConfigModal:not(.hidden)')) return;
+    if (!isUp && !isDown && !isLeft && !isRight && !isOk) return;
+
+    var rows = getRows();
+    if (!rows.length) return;
+
     var active = document.activeElement;
+    var pos = findPos(rows, active);
 
-    if (active === btnSet) {
-      if (isDown && actions.length) {
+    if (active && active.id === 'searchInput' && (isLeft || isRight || isOk)) return;
+
+    if (isOk) {
+      if (pos && active && active.tagName === 'BUTTON') {
         e.preventDefault(); e.stopImmediatePropagation();
-        actions[0].focus();
-      } else if (isLeft && btnNotif) {
-        e.preventDefault(); e.stopImmediatePropagation();
-        btnNotif.focus();
-      } else if (isOk) {
-        e.preventDefault(); e.stopImmediatePropagation();
-        btnSet.click();
-      }
-      return;
-    }
-    if (active === btnNotif) {
-      if (isRight && btnSet) {
-        e.preventDefault(); e.stopImmediatePropagation();
-        btnSet.focus();
-      } else if (isDown && actions.length) {
-        e.preventDefault(); e.stopImmediatePropagation();
-        actions[0].focus();
-      } else if (isOk) {
-        e.preventDefault(); e.stopImmediatePropagation();
-        btnNotif.click();
+        active.click();
       }
       return;
     }
 
-    var ai = actions.indexOf(active);
-   if (ai !== -1 && isUp && ai < 4 && btnSet) {
-      e.preventDefault(); e.stopImmediatePropagation();
-      btnSet.focus();
+    e.preventDefault();
+    e.stopImmediatePropagation();
+
+    if (!pos) {
+      rows[0][0].focus();
       window.scrollTo(0, 0);
+      return;
+    }
+
+    var r = pos.r, c = pos.c;
+    if (isRight) {
+      c = (c + 1) % rows[r].length;
+    } else if (isLeft) {
+      c = (c - 1 + rows[r].length) % rows[r].length;
+    } else if (isDown) {
+      if (r < rows.length - 1) {
+        r = r + 1;
+        c = Math.min(c, rows[r].length - 1);
+      }
+    } else if (isUp) {
+      if (r > 0) {
+        r = r - 1;
+        c = Math.min(c, rows[r].length - 1);
+      }
+    }
+
+    var target = rows[r][c];
+    target.focus();
+    if (r === 0) {
+      window.scrollTo(0, 0);
+    } else {
+      target.scrollIntoView({ behavior: 'auto', block: 'nearest' });
     }
   }, true);
 })();
