@@ -2682,7 +2682,18 @@ function visible(el) {
     }
     return null;
   }
-
+document.addEventListener('click', function (e) {
+    var catBtn = e.target.closest && e.target.closest('#categoryBar button');
+    if (catBtn) {
+      var label = catBtn.textContent.trim();
+      setTimeout(function () {
+        var found = Array.from(document.querySelectorAll('#categoryBar button')).find(function (b) {
+          return b.textContent.trim() === label;
+        });
+        if (found) found.focus();
+      }, 20);
+    }
+  });
   window.addEventListener('keydown', function (e) {
     var kc = e.keyCode;
     var k = e.key;
