@@ -2499,40 +2499,72 @@ ${renderCustomAppIcon(app, 'w-16 h-16')}
   }
 })();
 </script>
-  <!-- D-Pad Remote: Fokus Khusus Tombol Install / Update Saja -->
+<!-- D-Pad Fokus Install/Update Saja + Ikon APK Glossy -->
 <style>
   #appGrid article,
-  #appGrid .app-detail-trigger { outline: none !important; }
+  #appGrid .app-detail-trigger,
+  #appGrid h3 {
+    outline: none !important;
+    pointer-events: none !important;
+    box-shadow: none !important;
+  }
+  #appGrid .app-action {
+    pointer-events: auto !important;
+  }
   #appGrid .app-action:focus {
     outline: 3px solid #facc15 !important;
     outline-offset: 2px;
-    box-shadow: 0 0 16px rgba(250, 204, 21, 0.9) !important;
+    box-shadow: 0 0 16px rgba(250, 204, 21, 0.95) !important;
     transform: scale(1.06);
   }
 </style>
 <script>
 (function () {
+  var ICONS = {
+    'app-1': '<svg viewBox="0 0 64 64" class="w-12 h-12 rounded-2xl shadow-lg"><defs><linearGradient id="ig1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#34d399"/><stop offset="100%" stop-color="#047857"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#ig1)"/><path d="M0,16 A16,16 0 0 1 16,0 H48 A16,16 0 0 1 64,16 V24 C44,34 20,34 0,24 Z" fill="#fff" opacity=".18"/><rect x="19" y="19" width="26" height="26" rx="6" fill="#064e3b" opacity=".55"/><path d="M25,13v6M32,13v6M39,13v6M25,45v6M32,45v6M39,45v6M13,25h6M13,32h6M13,39h6M45,25h6M45,32h6M45,39h6" stroke="#a7f3d0" stroke-width="3" stroke-linecap="round"/><path d="M35,23 L26,34 h7 l-2,8 l9,-11 h-7 z" fill="#fde047"/></svg>',
+    'app-2': '<svg viewBox="0 0 64 64" class="w-12 h-12 rounded-2xl shadow-lg"><defs><linearGradient id="ig2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ff3b5c"/><stop offset="100%" stop-color="#b91c1c"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#ig2)"/><path d="M0,16 A16,16 0 0 1 16,0 H48 A16,16 0 0 1 64,16 V24 C44,34 20,34 0,24 Z" fill="#fff" opacity=".22"/><rect x="12" y="18" width="40" height="28" rx="9" fill="#fff"/><polygon points="27,25 41,32 27,39" fill="#dc2626"/></svg>',
+    'app-3': '<svg viewBox="0 0 64 64" class="w-12 h-12 rounded-2xl shadow-lg"><defs><linearGradient id="ig3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#d97706"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#ig3)"/><path d="M0,16 A16,16 0 0 1 16,0 H48 A16,16 0 0 1 64,16 V24 C44,34 20,34 0,24 Z" fill="#fff" opacity=".24"/><rect x="17" y="13" width="30" height="38" rx="5" fill="#fff"/><path d="M23,23h18M23,31h18M23,39h11" stroke="#d97706" stroke-width="3.5" stroke-linecap="round"/><circle cx="41" cy="40" r="6" fill="#10b981"/><path d="M38.5,40 l2,2 l3.5,-4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    'app-4': '<svg viewBox="0 0 64 64" class="w-12 h-12 rounded-2xl shadow-lg"><defs><linearGradient id="ig4" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#0369a1"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#ig4)"/><path d="M0,16 A16,16 0 0 1 16,0 H48 A16,16 0 0 1 64,16 V24 C44,34 20,34 0,24 Z" fill="#fff" opacity=".22"/><path d="M13,26 C24,16 40,16 51,26" stroke="#fff" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M20,34 C27,27 37,27 44,34" stroke="#e0f2fe" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M26,42 C29,39 35,39 38,42" stroke="#bae6fd" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="32" cy="48" r="4" fill="#fde047"/></svg>',
+    'app-5': '<svg viewBox="0 0 64 64" class="w-12 h-12 rounded-2xl shadow-lg"><defs><linearGradient id="ig5" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#475569"/><stop offset="100%" stop-color="#0f172a"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#ig5)"/><path d="M0,16 A16,16 0 0 1 16,0 H48 A16,16 0 0 1 64,16 V24 C44,34 20,34 0,24 Z" fill="#fff" opacity=".15"/><path d="M15,43 L19,22 L28,31 L32,16 L36,31 L45,22 L49,43 Z" fill="#facc15"/><rect x="15" y="45" width="34" height="5" rx="2.5" fill="#fde047"/></svg>',
+    'app-6': '<svg viewBox="0 0 64 64" class="w-12 h-12 rounded-2xl shadow-lg"><defs><linearGradient id="ig6" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e879f9"/><stop offset="100%" stop-color="#7c3aed"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#ig6)"/><path d="M0,16 A16,16 0 0 1 16,0 H48 A16,16 0 0 1 64,16 V24 C44,34 20,34 0,24 Z" fill="#fff" opacity=".22"/><rect x="13" y="21" width="38" height="27" rx="7" fill="#fff"/><path d="M23,21 l3,-5 h12 l3,5 z" fill="#fff"/><circle cx="32" cy="34.5" r="9" fill="#7c3aed"/><circle cx="32" cy="34.5" r="5" fill="#38bdf8"/><circle cx="44" cy="27" r="2.2" fill="#f43f5e"/></svg>',
+    'app-7': '<svg viewBox="0 0 64 64" class="w-12 h-12 rounded-2xl shadow-lg"><defs><linearGradient id="ig7" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#6366f1"/><stop offset="100%" stop-color="#1d4ed8"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#ig7)"/><path d="M0,16 A16,16 0 0 1 16,0 H48 A16,16 0 0 1 64,16 V24 C44,34 20,34 0,24 Z" fill="#fff" opacity=".22"/><rect x="11" y="16" width="42" height="28" rx="6" fill="#0f172a" stroke="#fff" stroke-width="3"/><polygon points="28,23 40,30 28,37" fill="#22d3ee"/><path d="M24,49 h16" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>',
+    'app-8': '<svg viewBox="0 0 64 64" class="w-12 h-12 rounded-2xl shadow-lg"><defs><linearGradient id="ig8" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#22d3ee"/><stop offset="100%" stop-color="#2563eb"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#ig8)"/><path d="M0,16 A16,16 0 0 1 16,0 H48 A16,16 0 0 1 64,16 V24 C44,34 20,34 0,24 Z" fill="#fff" opacity=".22"/><rect x="14" y="14" width="16" height="16" rx="5" fill="#fff"/><rect x="34" y="14" width="16" height="16" rx="5" fill="#fde047"/><rect x="14" y="34" width="16" height="16" rx="5" fill="#6ee7b7"/><rect x="34" y="34" width="16" height="16" rx="5" fill="#fff" opacity=".9"/></svg>'
+  };
+
   var idx = 0;
 
-  function lockFocusToActions() {
+  function upgradeAndLock() {
     var grid = document.getElementById('appGrid');
     if (!grid) return;
+
+    grid.querySelectorAll('.app-action').forEach(function (btn) {
+      var id = btn.getAttribute('data-id');
+      var card = btn.closest('article');
+      if (card && ICONS[id]) {
+        var iconWrap = card.querySelector('.app-detail-trigger');
+        if (iconWrap && !iconWrap.dataset.khGlossy) {
+          iconWrap.innerHTML = ICONS[id];
+          iconWrap.dataset.khGlossy = '1';
+        }
+      }
+      btn.setAttribute('tabindex', '0');
+    });
+
     grid.querySelectorAll('article').forEach(function (a) {
-      a.setAttribute('tabindex', '-1');
-      a.classList.remove('tv-focused');
+      a.removeAttribute('tabindex');
+      a.classList.remove('tv-focusable', 'tv-focused');
     });
-    grid.querySelectorAll('.app-detail-trigger').forEach(function (d) {
-      d.setAttribute('tabindex', '-1');
-    });
-    grid.querySelectorAll('.app-action').forEach(function (b) {
-      b.setAttribute('tabindex', '0');
+    grid.querySelectorAll('.app-detail-trigger, h3').forEach(function (el) {
+      el.removeAttribute('tabindex');
+      el.style.pointerEvents = 'none';
+      el.style.outline = 'none';
     });
   }
 
-  lockFocusToActions();
+  upgradeAndLock();
   var gridEl = document.getElementById('appGrid');
   if (gridEl && window.MutationObserver) {
-    new MutationObserver(lockFocusToActions).observe(gridEl, { childList: true, subtree: true });
+    new MutationObserver(upgradeAndLock).observe(gridEl, { childList: true, subtree: true });
   }
 
   function getCols() {
@@ -2542,25 +2574,32 @@ ${renderCustomAppIcon(app, 'w-16 h-16')}
   document.addEventListener('keydown', function (e) {
     var tag = (document.activeElement && document.activeElement.tagName) || '';
     if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
-    var openModal = document.querySelector('#khSettingsModal:not(.hidden), #notifModal:not(.hidden), #appDetailModal:not(.hidden), #serverConfigModal:not(.hidden)');
-    if (openModal) return;
+    if (document.querySelector('#khSettingsModal:not(.hidden), #notifModal:not(.hidden), #appDetailModal:not(.hidden), #serverConfigModal:not(.hidden)')) return;
 
     var btns = Array.from(document.querySelectorAll('#appGrid .app-action'));
     if (!btns.length) return;
 
-    if (['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp'].indexOf(e.key) !== -1) {
+    var kc = e.keyCode;
+    var k = e.key;
+    var isRight = (k === 'ArrowRight' || kc === 22);
+    var isLeft  = (k === 'ArrowLeft'  || kc === 21);
+    var isDown  = (k === 'ArrowDown'  || kc === 20);
+    var isUp    = (k === 'ArrowUp'    || kc === 19);
+    var isOk    = (k === 'Enter'      || kc === 23 || kc === 66);
+
+    if (isRight || isLeft || isDown || isUp) {
       e.preventDefault();
       e.stopImmediatePropagation();
       var cur = btns.indexOf(document.activeElement);
       if (cur === -1) cur = Math.min(idx, btns.length - 1);
       var cols = getCols();
-      if (e.key === 'ArrowRight') idx = (cur + 1) % btns.length;
-      else if (e.key === 'ArrowLeft') idx = (cur - 1 + btns.length) % btns.length;
-      else if (e.key === 'ArrowDown') idx = Math.min(btns.length - 1, cur + cols);
-      else if (e.key === 'ArrowUp') idx = Math.max(0, cur - cols);
+      if (isRight) idx = (cur + 1) % btns.length;
+      else if (isLeft) idx = (cur - 1 + btns.length) % btns.length;
+      else if (isDown) idx = Math.min(btns.length - 1, cur + cols);
+      else if (isUp) idx = Math.max(0, cur - cols);
       btns[idx].focus();
       btns[idx].scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    } else if (e.key === 'Enter' && btns.indexOf(document.activeElement) !== -1) {
+    } else if (isOk && btns.indexOf(document.activeElement) !== -1) {
       e.preventDefault();
       e.stopImmediatePropagation();
       document.activeElement.click();
