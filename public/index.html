@@ -2917,5 +2917,54 @@ window.addEventListener('click', function (e) {
   }
 })();
 </script>
+  <!-- Deteksi Otomatis Terpasang & Tombol Buka Aplikasi (Play Store Mode) -->
+<script>
+(function () {
+  var pkgMap = {};
+
+  function extractPkg(text) {
+    if (!text) return '';
+    var m = String(text).match(/\b([a-zA-Z][a-zA-Z0-9_]*(?:\.[a-zA-Z0-9_]+){2,})\b/);
+    return m ? m[1] : '';
+  }
+
+  function refreshNativeStatus() {
+    if (!window.AndroidBox || typeof window.AndroidBox.isInstalled !== 'function') return;
+    document.querySelectorAll('#appGrid .app-action').forEach(function (btn) {
+      var id = btn.getAttribute('data-id') || '';
+      var pkg = pkgMap[id];
+      if (!pkg && typeof state !== 'undefined' && Array.isArray(state.apks)) {
+        var found = state.apks.find(function (a) { return a.id === id; });
+        if (found) {
+          pkg = extractPkg(found.changelog) || (found.pkg && found.pkg.indexOf('com.kerehore.') !== 0 ? found.pkg : '');
+          if (pkg) pkgMap[id] = pkg;
+        }
+      }
+      if (!pkg) return;
+
+      var installed = false;
+      try { installed = !!window.AndroidBox.isInstalled(pkg); } catch (e) {}
+      if (installed) {
+        btn.setAttribute('data-open-pkg', pkg);
+        btn.className = 'app-action px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow transition flex items-center gap-1.5';
+        btn.innerHTML = '<span>&#10003; Buka</span>';
+      }
+    });
+  }
+
+  window.addEventListener('click', function (e) {
+    var btn = e.target.closest && e.target.closest('#appGrid .app-action');
+    if (!btn) return;
+    var pkg = btn.getAttribute('data-open-pkg');
+    if (pkg && window.AndroidBox && typeof window.AndroidBox.openApp === 'function') {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      window.AndroidBox.openApp(pkg);
+    }
+  }, true);
+
+  setInterval(refreshNativeStatus, 1200);
+})();
+</script>
 </body>
 </html>
