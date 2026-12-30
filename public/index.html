@@ -2789,5 +2789,82 @@ window.addEventListener('click', function (e) {
   }, true);
 })();
 </script>
+  <!-- Auto-Sync APK Langsung dari GitHub Releases (100% Gratis & Simpel) -->
+<script>
+(function () {
+  var API_URL = 'https://api.github.com/repos/gtcherheri-ops/kere_hore_server2/releases';
+  var liveUrls = {};
+
+  function formatSize(bytes) {
+    if (!bytes || bytes < 1024) return '0.1 MB';
+    return (bytes / (1024 * 1024)).toFixed(bytes < 1048576 ? 2 : 1) + ' MB';
+  }
+
+  function cleanName(filename) {
+    return filename.replace(/\.apk$/i, '').replace(/[-_]+/g, ' ').trim();
+  }
+
+  function syncReleases() {
+    fetch(API_URL)
+      .then(function (res) { return res.ok ? res.json() : []; })
+      .then(function (releases) {
+        if (!Array.isArray(releases) || !releases.length) return;
+        var added = 0;
+
+        releases.forEach(function (rel) {
+          if (rel.draft || !Array.isArray(rel.assets)) return;
+          rel.assets.forEach(function (asset) {
+            if (!/\.apk$/i.test(asset.name)) return;
+            var id = 'gh-' + asset.id;
+            liveUrls[id] = asset.browser_download_url;
+
+            if (typeof state === 'undefined' || !Array.isArray(state.apks)) return;
+            var exists = state.apks.some(function (a) { return a.id === id; });
+            if (!exists) {
+              state.apks.unshift({
+                id: id,
+                name: (rel.name && rel.assets.length === 1) ? rel.name : cleanName(asset.name),
+                pkg: 'com.kerehore.gh.' + asset.id,
+                category: 'TV & Box',
+                platform: 'TV & Box',
+                version: (rel.tag_name || '1.0').replace(/^v/i, ''),
+                versionCode: 100 + added,
+                size: formatSize(asset.size),
+                color: 'from-sky-500 to-indigo-600',
+                icon: 'download',
+                rating: '5.0',
+                downloads: String(asset.download_count || 0),
+                changelog: rel.body || 'Rilis langsung dari GitHub Releases.'
+              });
+              added++;
+            }
+          });
+        });
+
+        if (added > 0 && typeof renderApps === 'function') {
+          renderApps();
+          var elTotal = document.getElementById('statTotalApps');
+          if (elTotal) elTotal.textContent = state.apks.length;
+        }
+      })
+      .catch(function () {});
+  }
+
+  window.addEventListener('click', function (e) {
+    var btn = e.target.closest && e.target.closest('.app-action');
+    if (!btn) return;
+    var id = btn.getAttribute('data-id');
+    if (liveUrls[id]) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      window.location.href = liveUrls[id];
+    }
+  }, true);
+
+  setTimeout(syncReleases, 800);
+  var btnCheck = document.getElementById('btnCheckUpdates');
+  if (btnCheck) btnCheck.addEventListener('click', syncReleases);
+})();
+</script>
 </body>
 </html>
