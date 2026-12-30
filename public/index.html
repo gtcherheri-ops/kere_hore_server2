@@ -3065,5 +3065,67 @@ window.addEventListener('click', function (e) {
   setInterval(function () { checkDeviceStatus(false); }, 60000);
 })();
 </script>
+  <!-- Sinkronisasi Otomatis APK dari public/apks.json -->
+<script>
+(function () {
+  var APKS_JSON_URL = 'https://storekerehore.gtcbox.my.id/public/apks.json';
+  var serverUrls = {};
+
+  function syncApksJson() {
+    fetch(APKS_JSON_URL + '?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) {
+        if (!data || typeof state === 'undefined' || !Array.isArray(state.apks)) return;
+        var list = Array.isArray(data) ? data : (Array.isArray(data.apks) ? data.apks : []);
+        var changed = false;
+        list.forEach(function (item) {
+          if (!item || !item.file) return;
+          var id = item.id || ('apk-' + item.file.replace(/[^a-z0-9]/gi, '').toLowerCase());
+          var mb = item.size ? (item.size / (1024 * 1024)).toFixed(item.size < 1048576 ? 2 : 1) + ' MB' : 'APK';
+          var url = item.url || ('https://storekerehore.gtcbox.my.id/public/apks/' + item.file);
+          serverUrls[id] = url;
+          var existing = state.apks.find(function (a) { return a.id === id; });
+          var appObj = {
+            id: id,
+            name: item.name || item.file.replace(/\.apk$/i, ''),
+            category: 'TV & Box',
+            version: item.version || '1.0',
+            size: mb,
+            rating: 5.0,
+            downloads: 1,
+            changelog: item.pkg || 'Upload dari Admin Panel',
+            packageName: item.pkg || '',
+            downloadUrl: url,
+            isTV: true
+          };
+          if (existing) Object.assign(existing, appObj);
+          else state.apks.unshift(appObj);
+          changed = true;
+        });
+        if (changed) {
+          if (typeof renderStore === 'function') renderStore();
+          var elTotal = document.getElementById('statTotal');
+          if (elTotal) elTotal.textContent = state.apks.length;
+        }
+      })
+      .catch(function () {});
+  }
+
+  window.addEventListener('click', function (e) {
+    var btn = e.target.closest && e.target.closest('.app-action');
+    if (!btn || btn.getAttribute('data-open-pkg')) return;
+    var id = btn.getAttribute('data-id');
+    if (serverUrls[id]) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      window.location.href = serverUrls[id];
+    }
+  }, true);
+
+  setTimeout(syncApksJson, 900);
+  var btnCheck = document.getElementById('btnCheckUpdates');
+  if (btnCheck) btnCheck.addEventListener('click', syncApksJson);
+})();
+</script>
 </body>
 </html>
