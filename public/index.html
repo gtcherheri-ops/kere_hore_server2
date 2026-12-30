@@ -2499,5 +2499,74 @@ ${renderCustomAppIcon(app, 'w-16 h-16')}
   }
 })();
 </script>
+  <!-- D-Pad Remote: Fokus Khusus Tombol Install / Update Saja -->
+<style>
+  #appGrid article,
+  #appGrid .app-detail-trigger { outline: none !important; }
+  #appGrid .app-action:focus {
+    outline: 3px solid #facc15 !important;
+    outline-offset: 2px;
+    box-shadow: 0 0 16px rgba(250, 204, 21, 0.9) !important;
+    transform: scale(1.06);
+  }
+</style>
+<script>
+(function () {
+  var idx = 0;
+
+  function lockFocusToActions() {
+    var grid = document.getElementById('appGrid');
+    if (!grid) return;
+    grid.querySelectorAll('article').forEach(function (a) {
+      a.setAttribute('tabindex', '-1');
+      a.classList.remove('tv-focused');
+    });
+    grid.querySelectorAll('.app-detail-trigger').forEach(function (d) {
+      d.setAttribute('tabindex', '-1');
+    });
+    grid.querySelectorAll('.app-action').forEach(function (b) {
+      b.setAttribute('tabindex', '0');
+    });
+  }
+
+  lockFocusToActions();
+  var gridEl = document.getElementById('appGrid');
+  if (gridEl && window.MutationObserver) {
+    new MutationObserver(lockFocusToActions).observe(gridEl, { childList: true, subtree: true });
+  }
+
+  function getCols() {
+    return window.innerWidth >= 900 ? 4 : (window.innerWidth >= 600 ? 3 : 2);
+  }
+
+  document.addEventListener('keydown', function (e) {
+    var tag = (document.activeElement && document.activeElement.tagName) || '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    var openModal = document.querySelector('#khSettingsModal:not(.hidden), #notifModal:not(.hidden), #appDetailModal:not(.hidden), #serverConfigModal:not(.hidden)');
+    if (openModal) return;
+
+    var btns = Array.from(document.querySelectorAll('#appGrid .app-action'));
+    if (!btns.length) return;
+
+    if (['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp'].indexOf(e.key) !== -1) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      var cur = btns.indexOf(document.activeElement);
+      if (cur === -1) cur = Math.min(idx, btns.length - 1);
+      var cols = getCols();
+      if (e.key === 'ArrowRight') idx = (cur + 1) % btns.length;
+      else if (e.key === 'ArrowLeft') idx = (cur - 1 + btns.length) % btns.length;
+      else if (e.key === 'ArrowDown') idx = Math.min(btns.length - 1, cur + cols);
+      else if (e.key === 'ArrowUp') idx = Math.max(0, cur - cols);
+      btns[idx].focus();
+      btns[idx].scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    } else if (e.key === 'Enter' && btns.indexOf(document.activeElement) !== -1) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      document.activeElement.click();
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>
