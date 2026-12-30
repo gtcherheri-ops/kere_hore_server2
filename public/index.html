@@ -2623,7 +2623,9 @@ ${renderCustomAppIcon(app, 'w-16 h-16')}
   }
   .glass { background: rgba(15, 23, 42, 0.78) !important; }
   .glass-strong { background: rgba(15, 23, 42, 0.92) !important; }
-  .glass, .glass-strong, #khSettingsModal, #khSettingsModal button { color: #f8fafc !important; }
+  body, body * { --text-main: #f8fafc !important; --text-muted: #cbd5e1 !important; }
+.glass, .glass-strong, #khSettingsModal, #khSettingsModal button, h1, h2, h3, p, .text-muted { color: #f8fafc !important; }
+#searchInput { color: #0f172a !important; background: rgba(255,255,255,0.92) !important; }
   #appGrid .app-action, button, input { transition: none !important; }
   #btnNotif:focus,
   #khBtnSettings:focus,
