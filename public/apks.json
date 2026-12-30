@@ -1,5 +1,15 @@
 [
   {
+    "id": "apk-auratv",
+    "name": "auratv",
+    "version": "1.0",
+    "pkg": "",
+    "file": "auratv.apk",
+    "size": 7600192,
+    "url": "https://storekerehore.gtcbox.my.id/public/apks/auratv.apk",
+    "updatedAt": "2026-12-30 16:01"
+  },
+  {
     "id": "apk-iontv",
     "name": "iontv",
     "version": "1.0",
