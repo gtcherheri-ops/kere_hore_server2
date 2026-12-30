@@ -2853,6 +2853,7 @@ window.addEventListener('click', function (e) {
   window.addEventListener('click', function (e) {
     var btn = e.target.closest && e.target.closest('.app-action');
     if (!btn) return;
+    if (btn.getAttribute('data-open-pkg')) return;
     var id = btn.getAttribute('data-id');
     if (liveUrls[id]) {
       e.preventDefault();
