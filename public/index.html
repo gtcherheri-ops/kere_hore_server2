@@ -3049,11 +3049,14 @@ window.addEventListener('click', function (e) {
             break;
           }
         }
-        if (found && found.status === 'blocked') {
+         if (!found) {
+          showLock(boxId, 'Belum terdaftar — kirim ID ini ke admin');
+        } else if (found.status === 'blocked') {
           showLock(boxId, found.owner);
         } else {
           removeLock();
           if (manual) location.reload();
+        }
         }
       })
       .catch(function () {});
