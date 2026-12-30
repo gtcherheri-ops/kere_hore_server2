@@ -2823,7 +2823,7 @@ window.addEventListener('click', function (e) {
             if (!exists) {
               state.apks.unshift({
                 id: id,
-                name: (rel.name && rel.assets.length === 1) ? rel.name : cleanName(asset.name),
+                name: cleanName(asset.name),
                 pkg: 'com.kerehore.gh.' + asset.id,
                 category: 'TV & Box',
                 platform: 'TV & Box',
@@ -2841,8 +2841,8 @@ window.addEventListener('click', function (e) {
           });
         });
 
-        if (added > 0 && typeof renderApps === 'function') {
-          renderApps();
+        if (added > 0 && typeof renderStore === 'function') {
+          renderStore();
           var elTotal = document.getElementById('statTotalApps');
           if (elTotal) elTotal.textContent = state.apks.length;
         }
