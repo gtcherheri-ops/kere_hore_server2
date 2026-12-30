@@ -10,16 +10,6 @@
     "updatedAt": "2026-12-30 15:54"
   },
   {
-    "id": "apk-iontv",
-    "name": "iontv",
-    "version": "1.0",
-    "pkg": "",
-    "file": "iontv.apk",
-    "size": 8213756,
-    "url": "https://storekerehore.gtcbox.my.id/public/apks/iontv.apk",
-    "updatedAt": "2026-12-30 14:32"
-  },
-  {
     "id": "app-1",
     "name": "HematRAM Cleaner",
     "pkg": "com.kerehore.ramcleaner",
