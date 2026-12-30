@@ -3064,8 +3064,10 @@ window.addEventListener('click', function (e) {
   setTimeout(function () { checkDeviceStatus(false); }, 600);
   setInterval(function () { checkDeviceStatus(false); }, 60000);
 })();
-</script>
+  <script>
   <!-- Sinkronisasi Otomatis APK dari public/apks.json -->
+<script>
+<!-- Sinkronisasi Otomatis APK dari public/apks.json -->
 <script>
 (function () {
   var APKS_JSON_URL = 'https://storekerehore.gtcbox.my.id/public/apks.json';
@@ -3081,22 +3083,25 @@ window.addEventListener('click', function (e) {
         list.forEach(function (item) {
           if (!item || !item.file) return;
           var id = item.id || ('apk-' + item.file.replace(/[^a-z0-9]/gi, '').toLowerCase());
-          var mb = item.size ? (item.size / (1024 * 1024)).toFixed(item.size < 1048576 ? 2 : 1) + ' MB' : 'APK';
+          var mb = typeof item.size === 'number'
+            ? (item.size / (1024 * 1024)).toFixed(item.size < 1048576 ? 2 : 1) + ' MB'
+            : (item.size || 'APK');
           var url = item.url || ('https://storekerehore.gtcbox.my.id/public/apks/' + item.file);
           serverUrls[id] = url;
           var existing = state.apks.find(function (a) { return a.id === id; });
           var appObj = {
             id: id,
             name: item.name || item.file.replace(/\.apk$/i, ''),
+            pkg: item.pkg || '',
             category: 'TV & Box',
+            platform: 'TV & Box',
             version: item.version || '1.0',
+            versionCode: item.versionCode || 1,
             size: mb,
             rating: 5.0,
             downloads: 1,
             changelog: item.pkg || 'Upload dari Admin Panel',
-            packageName: item.pkg || '',
-            downloadUrl: url,
-            isTV: true
+            downloadUrl: url
           };
           if (existing) Object.assign(existing, appObj);
           else state.apks.unshift(appObj);
@@ -3104,8 +3109,8 @@ window.addEventListener('click', function (e) {
         });
         if (changed) {
           if (typeof renderStore === 'function') renderStore();
-          var elTotal = document.getElementById('statTotal');
-          if (elTotal) elTotal.textContent = state.apks.length;
+          var elTotal = document.getElementById('statTotalApps');
+          if (elTotal) elTotal.textContent = String(state.apks.length);
         }
       })
       .catch(function () {});
@@ -3122,7 +3127,8 @@ window.addEventListener('click', function (e) {
     }
   }, true);
 
-  setTimeout(syncApksJson, 900);
+  setTimeout(syncApksJson, 700);
+  setTimeout(syncApksJson, 2500);
   var btnCheck = document.getElementById('btnCheckUpdates');
   if (btnCheck) btnCheck.addEventListener('click', syncApksJson);
 })();
