@@ -2607,5 +2607,49 @@ ${renderCustomAppIcon(app, 'w-16 h-16')}
   }, true);
 })();
 </script>
+  <!-- Mode Turbo Android Box / STB (Anti Delay D-Pad) -->
+<style>
+  .glass, .glass-strong, #appGrid article, header > div {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    transition: none !important;
+  }
+  .glass {
+    background: rgba(15, 23, 42, 0.72) !important;
+  }
+  .glass-strong {
+    background: rgba(15, 23, 42, 0.86) !important;
+  }
+  #appGrid .app-action {
+    transition: none !important;
+  }
+  #appGrid .app-action:focus {
+    outline: 3px solid #facc15 !important;
+    outline-offset: 2px;
+    box-shadow: none !important;
+    transform: none !important;
+  }
+  * {
+    scroll-behavior: auto !important;
+  }
+</style>
+<script>
+(function () {
+  // Rem FPS animasi background biar CPU Box ringan & D-Pad enteng
+  var _raf = window.requestAnimationFrame;
+  var last = 0;
+  window.requestAnimationFrame = function (cb) {
+    return setTimeout(function () {
+      var now = performance.now();
+      if (now - last >= 66) {
+        last = now;
+        cb(now);
+      } else {
+        _raf.call(window, cb);
+      }
+    }, 66);
+  };
+})();
+</script>
 </body>
 </html>
