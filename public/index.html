@@ -2645,7 +2645,7 @@ ${renderCustomAppIcon(app, 'w-16 h-16')}
     return window.innerWidth >= 900 ? 4 : (window.innerWidth >= 600 ? 3 : 2);
   }
 
-  document.addEventListener('keydown', function (e) {
+  window.addEventListener('keydown', function (e) {
     var kc = e.keyCode;
     var k = e.key;
     var isUp    = (k === 'ArrowUp'    || kc === 19);
@@ -2710,6 +2710,7 @@ ${renderCustomAppIcon(app, 'w-16 h-16')}
     if (ai !== -1 && isUp && ai < getCols() && btnSet) {
       e.preventDefault(); e.stopImmediatePropagation();
       btnSet.focus();
+      window.scrollTo(0, 0);
     }
   }, true);
 })();
