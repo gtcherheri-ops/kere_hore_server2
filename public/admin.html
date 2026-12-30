@@ -27,4 +27,561 @@
     .row { display: grid; gap: 12px; grid-template-columns: 1fr 1fr; }
     .row-3 { display: grid; gap: 12px; grid-template-columns: 1.2fr 1.2fr 0.8fr; }
     @media (max-width: 680px) { .row, .row-3 { grid-template-columns: 1fr; } }
-    label { display: block; font-size: 12
+    label { display: block; font-size: 12px; font-weight: 700; color: #cbd5e1; margin-bottom: 5px; }
+    input[type="text"], input[type="password"], input[type="file"], select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(2, 6, 23, 0.85);
+      color: #f8fafc;
+      font-size: 13px;
+      outline: none;
+    }
+    input:focus, select:focus { border-color: #38bdf8; box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.3); }
+    .tabs { display: flex; gap: 8px; }
+    .tab-btn {
+      flex: 1;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(2, 6, 23, 0.6);
+      color: #cbd5e1;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
+      color: #fff;
+      border-color: transparent;
+    }
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      color: #fff;
+    }
+    .btn:hover { opacity: 0.92; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-blue { background: linear-gradient(135deg, #0ea5e9, #2563eb); }
+    .btn-green { background: linear-gradient(135deg, #10b981, #059669); width: 100%; padding: 12px; font-size: 14px; }
+    .btn-amber { background: #d97706; padding: 6px 10px; font-size: 11px; }
+    .btn-red { background: #dc2626; padding: 6px 10px; font-size: 11px; }
+    .btn-sm-green { background: #059669; padding: 6px 10px; font-size: 11px; }
+    .btn-ghost { background: rgba(148, 163, 184, 0.2); padding: 6px 10px; font-size: 11px; text-decoration: none; color: #fff; border-radius: 8px; display: inline-block; border: none; cursor: pointer; }
+    .flex { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .status {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      line-height: 1.5;
+      background: rgba(30, 41, 59, 0.8);
+      color: #e2e8f0;
+      display: none;
+    }
+    .status.ok { display: block; border: 1px solid #10b981; color: #6ee7b7; }
+    .status.err { display: block; border: 1px solid #ef4444; color: #fca5a5; }
+    .status.info { display: block; border: 1px solid #38bdf8; color: #bae6fd; }
+    .list { display: grid; gap: 10px; }
+    .item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(2, 6, 23, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      flex-wrap: wrap;
+    }
+    .item-title { font-size: 14px; font-weight: 700; color: #f8fafc; }
+    .item-meta { font-size: 11px; color: #94a3b8; margin-top: 2px; word-break: break-all; }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+      margin-left: 6px;
+    }
+    .badge-red { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
+    .hidden { display: none; }
+    .drop-hint { font-size: 11px; color: #94a3b8; margin-top: 4px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- Header -->
+    <div class="card">
+      <h1>🚀 Kere Hore Store — Admin Upload APK &amp; Aktivasi Box</h1>
+      <p class="sub">Upload APK ke GitHub Releases &amp; aktifkan/blokir ID Android Box lewat GitHub Token (100% gratis, tanpa VPS &amp; tanpa kartu kredit).</p>
+    </div>
+
+    <!-- 1. Setup Token (sekali saja di browser ini) -->
+    <div class="card">
+      <h2>1. Koneksi GitHub (Cukup Sekali)</h2>
+      <div class="row">
+        <div>
+          <label for="ghRepo">Repository GitHub</label>
+          <input id="ghRepo" type="text" value="gtcherheri-ops/kere_hore_server2" />
+        </div>
+        <div>
+          <label for="ghToken">GitHub Token (disimpan hanya di browser ini)</label>
+          <input id="ghToken" type="password" placeholder="Tempel github_pat_... atau ghp_..." />
+        </div>
+      </div>
+      <div class="flex" style="margin-top:10px;">
+        <button id="btnSaveToken" type="button" class="btn btn-blue">💾 Simpan &amp; Cek Koneksi</button>
+        <button id="btnClearToken" type="button" class="btn-ghost">Hapus Token</button>
+        <a class="btn-ghost" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Buat Token Baru ↗</a>
+      </div>
+      <div id="tokenStatus" class="status"></div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <button id="tabBtnUpload" type="button" class="tab-btn active">📦 Upload &amp; Kelola APK</button>
+      <button id="tabBtnDevices" type="button" class="tab-btn">🔐 Aktivasi &amp; Blokir Box</button>
+    </div>
+
+    <!-- TAB 1: UPLOAD APK -->
+    <div id="panelUpload" class="wrap" style="max-width:100%;margin:0;">
+      <div class="card">
+        <h2>2. Upload APK Baru / Update</h2>
+        <div style="margin-bottom:12px;">
+          <label for="apkFile">Pilih File .apk</label>
+          <input id="apkFile" type="file" accept=".apk,application/vnd.android.package-archive" />
+          <p id="fileInfo" class="drop-hint">Belum ada file dipilih.</p>
+        </div>
+        <div class="row" style="margin-bottom:12px;">
+          <div>
+            <label for="appName">Nama Aplikasi (tampil di Store)</label>
+            <input id="appName" type="text" placeholder="contoh: AuraTV" />
+          </div>
+          <div>
+            <label for="appVersion">Versi</label>
+            <input id="appVersion" type="text" placeholder="contoh: 1.0.0" />
+          </div>
+        </div>
+        <div style="margin-bottom:14px;">
+          <label for="appPkg">Nama Paket Android (biar muncul tombol ✓ Buka)</label>
+          <input id="appPkg" type="text" placeholder="contoh: com.luthpunk.aurastream (boleh dikosongkan)" />
+        </div>
+        <button id="btnUpload" type="button" class="btn btn-green">⬆ Upload &amp; Terbitkan ke Android Box</button>
+        <div id="uploadStatus" class="status"></div>
+      </div>
+
+      <div class="card">
+        <div class="flex" style="justify-content:space-between;margin-bottom:10px;">
+          <h2 style="margin:0;">3. APK Aktif di Server <span id="apkCount" class="badge">0</span></h2>
+          <button id="btnRefresh" type="button" class="btn-ghost">↻ Refresh</button>
+        </div>
+        <div id="releaseList" class="list">
+          <p class="sub">Memuat daftar APK dari GitHub...</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: AKTIVASI & BLOKIR PERANGKAT -->
+    <div id="panelDevices" class="wrap hidden" style="max-width:100%;margin:0;">
+      <div class="card">
+        <h2>2. Tambah / Aktifkan ID Android Box</h2>
+        <div class="row-3" style="margin-bottom:12px;">
+          <div>
+            <label for="devId">ID Perangkat Box</label>
+            <input id="devId" type="text" placeholder="contoh: KH-1234-5678" />
+          </div>
+          <div>
+            <label for="devOwner">Nama Pelanggan / Catatan</label>
+            <input id="devOwner" type="text" placeholder="contoh: Budi - Medan" />
+          </div>
+          <div>
+            <label for="devStatus">Status</label>
+            <select id="devStatus">
+              <option value="active">Aktif</option>
+              <option value="blocked">Blokir</option>
+            </select>
+          </div>
+        </div>
+        <button id="btnSaveDevice" type="button" class="btn btn-green">✓ Simpan ke public/devices.json</button>
+        <div id="devStatusBox" class="status"></div>
+      </div>
+
+      <div class="card">
+        <div class="flex" style="justify-content:space-between;margin-bottom:10px;">
+          <h2 style="margin:0;">3. Daftar Perangkat Terdaftar <span id="devCount" class="badge">0</span></h2>
+          <button id="btnRefreshDevices" type="button" class="btn-ghost">↻ Refresh</button>
+        </div>
+        <div id="deviceList" class="list">
+          <p class="sub">Klik Refresh untuk memuat daftar perangkat.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const KEY_TOKEN = 'kh_gh_token';
+      const KEY_REPO = 'kh_gh_repo';
+
+      const elRepo = document.getElementById('ghRepo');
+      const elToken = document.getElementById('ghToken');
+      const elTokenStatus = document.getElementById('tokenStatus');
+      const elFile = document.getElementById('apkFile');
+      const elFileInfo = document.getElementById('fileInfo');
+      const elName = document.getElementById('appName');
+      const elVer = document.getElementById('appVersion');
+      const elPkg = document.getElementById('appPkg');
+      const elUpload = document.getElementById('btnUpload');
+      const elUploadStatus = document.getElementById('uploadStatus');
+      const elList = document.getElementById('releaseList');
+      const elCount = document.getElementById('apkCount');
+
+      const elDevId = document.getElementById('devId');
+      const elDevOwner = document.getElementById('devOwner');
+      const elDevStatus = document.getElementById('devStatus');
+      const elDevStatusBox = document.getElementById('devStatusBox');
+      const elDeviceList = document.getElementById('deviceList');
+      const elDevCount = document.getElementById('devCount');
+
+      const tabUpload = document.getElementById('tabBtnUpload');
+      const tabDevices = document.getElementById('tabBtnDevices');
+      const panelUpload = document.getElementById('panelUpload');
+      const panelDevices = document.getElementById('panelDevices');
+
+      let devicesCache = [];
+      let devicesSha = null;
+
+      elRepo.value = localStorage.getItem(KEY_REPO) || 'gtcherheri-ops/kere_hore_server2';
+      elToken.value = localStorage.getItem(KEY_TOKEN) || '';
+
+      function setTab(which) {
+        const isUp = which === 'upload';
+        tabUpload.classList.toggle('active', isUp);
+        tabDevices.classList.toggle('active', !isUp);
+        panelUpload.classList.toggle('hidden', !isUp);
+        panelDevices.classList.toggle('hidden', isUp);
+        if (!isUp) loadDevices();
+      }
+      tabUpload.addEventListener('click', () => setTab('upload'));
+      tabDevices.addEventListener('click', () => setTab('devices'));
+
+      function setStatus(el, msg, type) {
+        el.className = 'status ' + type;
+        el.textContent = msg;
+      }
+
+      function getRepo() {
+        return elRepo.value.trim().replace(/^https?:\/\/github\.com\//i, '').replace(/\/+$/, '');
+      }
+
+      function getHeaders(extra) {
+        const h = { 'Accept': 'application/vnd.github+json' };
+        const tok = elToken.value.trim();
+        if (tok) h['Authorization'] = 'Bearer ' + tok;
+        return Object.assign(h, extra || {});
+      }
+
+      function slug(str) {
+        return (str || 'app').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'app';
+      }
+
+      function fmtMB(bytes) {
+        return (bytes / (1024 * 1024)).toFixed(bytes < 1048576 ? 2 : 1) + ' MB';
+      }
+
+      function b64Encode(str) {
+        return btoa(unescape(encodeURIComponent(str)));
+      }
+
+      function b64Decode(b64) {
+        return decodeURIComponent(escape(atob(b64.replace(/\n/g, ''))));
+      }
+
+      elFile.addEventListener('change', function () {
+        const f = elFile.files && elFile.files[0];
+        if (!f) { elFileInfo.textContent = 'Belum ada file dipilih.'; return; }
+        elFileInfo.textContent = 'File: ' + f.name + ' (' + fmtMB(f.size) + ')';
+        if (!elName.value.trim()) {
+          elName.value = f.name.replace(/\.apk$/i, '').replace(/[-_]+/g, ' ').trim();
+        }
+        if (!elVer.value.trim()) elVer.value = '1.0';
+      });
+
+      async function checkConnection() {
+        const repo = getRepo();
+        const tok = elToken.value.trim();
+        if (!tok) { setStatus(elTokenStatus, 'Token masih kosong.', 'err'); return; }
+        localStorage.setItem(KEY_REPO, repo);
+        localStorage.setItem(KEY_TOKEN, tok);
+        setStatus(elTokenStatus, 'Mengecek koneksi ke GitHub...', 'info');
+        try {
+          const res = await fetch('https://api.github.com/repos/' + repo, { headers: getHeaders() });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.message || ('HTTP ' + res.status));
+          setStatus(elTokenStatus, '✓ Terhubung ke ' + data.full_name + '! Token tersimpan aman di browser ini.', 'ok');
+          loadReleases();
+        } catch (e) {
+          setStatus(elTokenStatus, 'Gagal terhubung: ' + e.message, 'err');
+        }
+      }
+
+      document.getElementById('btnSaveToken').addEventListener('click', checkConnection);
+      document.getElementById('btnClearToken').addEventListener('click', function () {
+        localStorage.removeItem(KEY_TOKEN);
+        elToken.value = '';
+        setStatus(elTokenStatus, 'Token dihapus dari browser ini.', 'info');
+      });
+
+      // ===================== UPLOAD APK =====================
+      async function uploadApk() {
+        const repo = getRepo();
+        const tok = elToken.value.trim();
+        const f = elFile.files && elFile.files[0];
+        if (!tok) { setStatus(elUploadStatus, 'Isi dan simpan GitHub Token dulu di bagian 1.', 'err'); return; }
+        if (!f) { setStatus(elUploadStatus, 'Pilih file .apk dulu.', 'err'); return; }
+        if (!/\.apk$/i.test(f.name)) { setStatus(elUploadStatus, 'Ekstensi file harus .apk (bukan .apka atau lainnya).', 'err'); return; }
+
+        const name = elName.value.trim() || f.name.replace(/\.apk$/i, '');
+        const ver = elVer.value.trim() || '1.0';
+        const pkg = elPkg.value.trim();
+        const tag = slug(name) + '-v' + slug(ver) + '-' + String(Date.now()).slice(-4);
+
+        elUpload.disabled = true;
+        try {
+          setStatus(elUploadStatus, '1/2 Membuat rilis "' + tag + '" di GitHub...', 'info');
+          const relRes = await fetch('https://api.github.com/repos/' + repo + '/releases', {
+            method: 'POST',
+            headers: getHeaders({ 'Content-Type': 'application/json' }),
+            body: JSON.stringify({
+              tag_name: tag,
+              name: name + ' v' + ver,
+              body: pkg || ('Rilis ' + name + ' v' + ver),
+              draft: false,
+              prerelease: false
+            })
+          });
+          const rel = await relRes.json();
+          if (!relRes.ok) throw new Error(rel.message || ('Gagal buat rilis: HTTP ' + relRes.status));
+
+          setStatus(elUploadStatus, '2/2 Mengunggah ' + f.name + ' (' + fmtMB(f.size) + ')...', 'info');
+          const uploadBase = rel.upload_url.split('{')[0];
+          const safeFile = f.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+          const upRes = await fetch(uploadBase + '?name=' + encodeURIComponent(safeFile), {
+            method: 'POST',
+            headers: getHeaders({ 'Content-Type': 'application/vnd.android.package-archive' }),
+            body: f
+          });
+          const up = await upRes.json();
+          if (!upRes.ok) throw new Error(up.message || ('Gagal upload APK: HTTP ' + upRes.status));
+
+          setStatus(elUploadStatus, '✓ BERHASIL! "' + safeFile + '" (' + fmtMB(f.size) + ') sudah terbit & otomatis nongol di Android Box!', 'ok');
+          elFile.value = '';
+          elFileInfo.textContent = 'Belum ada file dipilih.';
+          elName.value = '';
+          elVer.value = '';
+          elPkg.value = '';
+          loadReleases();
+        } catch (e) {
+          setStatus(elUploadStatus, 'Upload gagal: ' + e.message, 'err');
+        } finally {
+          elUpload.disabled = false;
+        }
+      }
+
+      elUpload.addEventListener('click', uploadApk);
+
+      async function deleteRelease(id, title) {
+        if (!confirm('Hapus rilis "' + title + '" dari server?')) return;
+        const repo = getRepo();
+        const res = await fetch('https://api.github.com/repos/' + repo + '/releases/' + id, {
+          method: 'DELETE',
+          headers: getHeaders()
+        });
+        if (res.ok || res.status === 204) {
+          loadReleases();
+        } else {
+          alert('Gagal menghapus rilis (HTTP ' + res.status + '). Pastikan token sudah disimpan.');
+        }
+      }
+
+      async function loadReleases() {
+        const repo = getRepo();
+        elList.innerHTML = '<p class="sub">Memuat daftar APK...</p>';
+        try {
+          const res = await fetch('https://api.github.com/repos/' + repo + '/releases', { headers: getHeaders() });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.message || ('HTTP ' + res.status));
+          const rows = [];
+          data.forEach(function (rel) {
+            (rel.assets || []).forEach(function (a) {
+              if (/\.apk$/i.test(a.name)) rows.push({ rel: rel, asset: a });
+            });
+          });
+          elCount.textContent = String(rows.length);
+          if (!rows.length) {
+            elList.innerHTML = '<p class="sub">Belum ada file .apk di GitHub Releases.</p>';
+            return;
+          }
+          elList.innerHTML = '';
+          rows.forEach(function (item) {
+            const div = document.createElement('div');
+            div.className = 'item';
+            const left = document.createElement('div');
+            left.innerHTML =
+              '<div class="item-title">' + item.asset.name + ' <span class="badge">' + fmtMB(item.asset.size) + '</span></div>' +
+              '<div class="item-meta">Tag: ' + item.rel.tag_name + ' • Paket: ' + (item.rel.body || '-') + ' • Unduhan: ' + (item.asset.download_count || 0) + '</div>';
+            const right = document.createElement('div');
+            right.className = 'flex';
+            const dl = document.createElement('a');
+            dl.className = 'btn-ghost';
+            dl.href = item.asset.browser_download_url;
+            dl.textContent = 'Download';
+            right.appendChild(dl);
+            if (elToken.value.trim()) {
+              const del = document.createElement('button');
+              del.type = 'button';
+              del.className = 'btn btn-red';
+              del.textContent = 'Hapus';
+              del.addEventListener('click', function () { deleteRelease(item.rel.id, item.asset.name); });
+              right.appendChild(del);
+            }
+            div.appendChild(left);
+            div.appendChild(right);
+            elList.appendChild(div);
+          });
+        } catch (e) {
+          elList.innerHTML = '<p class="sub" style="color:#fca5a5;">Gagal memuat daftar: ' + e.message + '</p>';
+        }
+      }
+
+      document.getElementById('btnRefresh').addEventListener('click', loadReleases);
+
+      // ===================== AKTIVASI & BLOKIR BOX (public/devices.json) =====================
+      async function loadDevices() {
+        const repo = getRepo();
+        elDeviceList.innerHTML = '<p class="sub">Memuat daftar perangkat...</p>';
+        try {
+          const res = await fetch('https://api.github.com/repos/' + repo + '/contents/public/devices.json', {
+            headers: getHeaders()
+          });
+          if (res.status === 404) {
+            devicesCache = [];
+            devicesSha = null;
+            renderDevices();
+            return;
+          }
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.message || ('HTTP ' + res.status));
+          devicesSha = data.sha;
+          const parsed = JSON.parse(b64Decode(data.content || ''));
+          devicesCache = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.devices) ? parsed.devices : []);
+          renderDevices();
+        } catch (e) {
+          elDeviceList.innerHTML = '<p class="sub" style="color:#fca5a5;">Gagal memuat perangkat: ' + e.message + '</p>';
+        }
+      }
+
+      function renderDevices() {
+        elDevCount.textContent = String(devicesCache.length);
+        if (!devicesCache.length) {
+          elDeviceList.innerHTML = '<p class="sub">Belum ada ID Box tersimpan. Tambahkan di form atas untuk membuat public/devices.json otomatis.</p>';
+          return;
+        }
+        elDeviceList.innerHTML = '';
+        devicesCache.forEach(function (d, idx) {
+          const isActive = d.status !== 'blocked';
+          const div = document.createElement('div');
+          div.className = 'item';
+          const left = document.createElement('div');
+          left.innerHTML =
+            '<div class="item-title">' + d.id +
+            '<span class="badge ' + (isActive ? '' : 'badge-red') + '">' + (isActive ? 'AKTIF' : 'DIBLOKIR') + '</span></div>' +
+            '<div class="item-meta">Pemilik: ' + (d.owner || '-') + ' • Update: ' + (d.updatedAt || '-') + '</div>';
+          const right = document.createElement('div');
+          right.className = 'flex';
+          const toggle = document.createElement('button');
+          toggle.type = 'button';
+          toggle.className = 'btn ' + (isActive ? 'btn-amber' : 'btn-sm-green');
+          toggle.textContent = isActive ? 'Blokir' : 'Aktifkan';
+          toggle.addEventListener('click', function () {
+            devicesCache[idx].status = isActive ? 'blocked' : 'active';
+            devicesCache[idx].updatedAt = new Date().toISOString().slice(0, 16).replace('T', ' ');
+            saveDevicesToGitHub('Ubah status ' + d.id);
+          });
+          const del = document.createElement('button');
+          del.type = 'button';
+          del.className = 'btn btn-red';
+          del.textContent = 'Hapus';
+          del.addEventListener('click', function () {
+            if (!confirm('Hapus ID Box "' + d.id + '"?')) return;
+            devicesCache.splice(idx, 1);
+            saveDevicesToGitHub('Hapus perangkat ' + d.id);
+          });
+          right.appendChild(toggle);
+          right.appendChild(del);
+          div.appendChild(left);
+          div.appendChild(right);
+          elDeviceList.appendChild(div);
+        });
+      }
+
+      async function saveDevicesToGitHub(message) {
+        const repo = getRepo();
+        const tok = elToken.value.trim();
+        if (!tok) { setStatus(elDevStatusBox, 'Isi dan simpan GitHub Token dulu di bagian 1.', 'err'); return; }
+        setStatus(elDevStatusBox, 'Menyimpan ke public/devices.json...', 'info');
+        try {
+          const bodyObj = {
+            message: message || 'Update daftar perangkat',
+            content: b64Encode(JSON.stringify(devicesCache, null, 2))
+          };
+          if (devicesSha) bodyObj.sha = devicesSha;
+          const res = await fetch('https://api.github.com/repos/' + repo + '/contents/public/devices.json', {
+            method: 'PUT',
+            headers: getHeaders({ 'Content-Type': 'application/json' }),
+            body: JSON.stringify(bodyObj)
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.message || ('HTTP ' + res.status));
+          devicesSha = data.content && data.content.sha ? data.content.sha : devicesSha;
+          setStatus(elDevStatusBox, '✓ Tersimpan! public/devices.json berhasil diperbarui.', 'ok');
+          renderDevices();
+        } catch (e) {
+          setStatus(elDevStatusBox, 'Gagal menyimpan: ' + e.message, 'err');
+        }
+      }
+
+      document.getElementById('btnSaveDevice').addEventListener('click', function () {
+        const id = elDevId.value.trim().toUpperCase();
+        if (!id) { setStatus(elDevStatusBox, 'ID Perangkat Box tidak boleh kosong.', 'err'); return; }
+        const owner = elDevOwner.value.trim() || '-';
+        const status = elDevStatus.value;
+        const now = new Date().toISOString().slice(0, 16).replace('T', ' ');
+        const existing = devicesCache.find(d => d.id === id);
+        if (existing) {
+          existing.owner = owner;
+          existing.status = status;
+          existing.updatedAt = now;
+        } else {
+          devicesCache.unshift({ id: id, owner: owner, status: status, updatedAt: now });
+        }
+        elDevId.value = '';
+        elDevOwner.value = '';
+        saveDevicesToGitHub('Simpan perangkat ' + id + ' (' + status + ')');
+      });
+
+      document.getElementById('btnRefreshDevices').addEventListener('click', loadDevices);
+
+      loadReleases();
+    })();
+  </script>
+</body>
+</html>
