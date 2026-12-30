@@ -1,28 +1,36 @@
-{
-  "apks": [
-    {
-      "id": "app-1",
-      "name": "HematRAM Cleaner",
-      "pkg": "com.kerehore.ramcleaner",
-      "category": "Utilitas",
-      "version": "2.4.0",
-      "versionCode": 24,
-      "size": "3.1 MB",
-      "platform": "HP",
-      "changelog": "Pembersihan cache otomatis lebih cepat & ringan untuk RAM 2GB.",
-      "downloadUrl": "https://github.com/gtcherheri-ops/kere_hore_server2/releases/download/v1.0/hematram.apk"
-    },
-    {
-      "id": "app-2",
-      "name": "NusaTV Player STB",
-      "pkg": "com.kerehore.nusatv",
-      "category": "Hiburan",
-      "version": "3.0.2",
-      "versionCode": 30,
-      "size": "6.8 MB",
-      "platform": "TV & Box",
-      "changelog": "Optimal untuk remote Android Box & Android TV.",
-      "downloadUrl": "https://github.com/gtcherheri-ops/kere_hore_server2/releases/download/v1.0/nusatv.apk"
-    }
-  ]
-}
+[
+  {
+    "id": "apk-iontv",
+    "name": "iontv",
+    "version": "1.0",
+    "pkg": "",
+    "file": "iontv.apk",
+    "size": 8213756,
+    "url": "https://storekerehore.gtcbox.my.id/public/apks/iontv.apk",
+    "updatedAt": "2026-12-30 14:32"
+  },
+  {
+    "id": "app-1",
+    "name": "HematRAM Cleaner",
+    "pkg": "com.kerehore.ramcleaner",
+    "category": "Utilitas",
+    "version": "2.4.0",
+    "versionCode": 24,
+    "size": "3.1 MB",
+    "platform": "HP",
+    "changelog": "Pembersihan cache otomatis lebih cepat & ringan untuk RAM 2GB.",
+    "downloadUrl": "https://github.com/gtcherheri-ops/kere_hore_server2/releases/download/v1.0/hematram.apk"
+  },
+  {
+    "id": "app-2",
+    "name": "NusaTV Player STB",
+    "pkg": "com.kerehore.nusatv",
+    "category": "Hiburan",
+    "version": "3.0.2",
+    "versionCode": 30,
+    "size": "6.8 MB",
+    "platform": "TV & Box",
+    "changelog": "Optimal untuk remote Android Box & Android TV.",
+    "downloadUrl": "https://github.com/gtcherheri-ops/kere_hore_server2/releases/download/v1.0/nusatv.apk"
+  }
+]
