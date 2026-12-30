@@ -2347,6 +2347,157 @@ ${renderCustomAppIcon(app, 'w-16 h-16')}
     updateServerBadge();
     setView(state.activeView || 'store');
   </script>
+<!-- Mode Ringkas Android Box / TV + Menu Pengaturan -->
+<style>
+  header { padding-top: 6px !important; }
+  main { padding-top: 10px !important; padding-bottom: 16px !important; }
+  #viewStore { gap: 10px !important; }
+  #storeContent > * + * { margin-top: 10px !important; }
+  #appGrid { gap: 10px !important; }
+  @media (min-width: 900px) {
+    #appGrid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+  }
+  @media (min-width: 600px) and (max-width: 899px) {
+    #appGrid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  }
+  #appGrid article { padding: 10px !important; gap: 8px !important; }
+  #appGrid article p { font-size: 11px !important; line-height: 1.3 !important; }
+  #statTotalApps, #statInstalledApps, #statUpdatesCount { font-size: 16px !important; line-height: 1.1 !important; }
+</style>
+<script>
+(function () {
+  var viewStore = document.getElementById('viewStore');
+  if (viewStore) {
+    Array.from(viewStore.children).forEach(function (el) {
+      if (el.id !== 'activationGate' && el.id !== 'storeContent') {
+        el.style.display = 'none';
+      }
+    });
+  }
 
+  var headerInner = document.querySelector('header > div');
+  if (headerInner) {
+    var rightGroup = headerInner.lastElementChild;
+    var btnServer = document.getElementById('btnOpenServerConfig');
+    var btnTv = document.getElementById('btnTvMode');
+    var btnScenery = document.getElementById('btnSceneryOnly');
+    var btnMobileTheme = document.getElementById('btnMobileTheme');
+    var pillDev = document.getElementById('pillDeviceId');
+
+    if (rightGroup) {
+      var oldThemes = rightGroup.querySelector('div');
+      if (oldThemes) oldThemes.style.display = 'none';
+    }
+    if (btnMobileTheme) btnMobileTheme.style.display = 'none';
+
+    var btnSet = document.createElement('button');
+    btnSet.id = 'khBtnSettings';
+    btnSet.type = 'button';
+    btnSet.className = 'px-2.5 h-8 rounded-xl glass-strong flex items-center gap-1.5 text-xs font-bold hover:scale-105 transition shrink-0';
+    btnSet.innerHTML = '<span>&#9881;</span><span class="hidden sm:inline">Pengaturan</span>';
+    if (rightGroup) rightGroup.appendChild(btnSet);
+
+    var modal = document.createElement('div');
+    modal.id = 'khSettingsModal';
+    modal.className = 'hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/55 backdrop-blur-sm';
+    modal.innerHTML =
+      '<div class="glass-strong rounded-3xl w-full max-w-md p-4 space-y-3.5 shadow-2xl border border-white/20">' +
+        '<div class="flex items-center justify-between">' +
+          '<h2 class="text-base font-extrabold">&#9881; Pengaturan</h2>' +
+          '<button id="khCloseSettings" type="button" class="w-8 h-8 rounded-xl glass font-bold text-sm">&#10005;</button>' +
+        '</div>' +
+        '<div class="space-y-1.5">' +
+          '<p class="text-[11px] font-bold uppercase tracking-wider text-muted">Tema Dunia</p>' +
+          '<div id="khThemeGrid" class="grid grid-cols-3 gap-1.5"></div>' +
+        '</div>' +
+        '<div class="space-y-1.5">' +
+          '<p class="text-[11px] font-bold uppercase tracking-wider text-muted">Tampilan &amp; Remote</p>' +
+          '<div id="khModeGrid" class="grid grid-cols-2 gap-2"></div>' +
+        '</div>' +
+        '<div class="space-y-1.5">' +
+          '<p class="text-[11px] font-bold uppercase tracking-wider text-muted">Koneksi Server</p>' +
+          '<div id="khServerSlot"></div>' +
+        '</div>' +
+        '<div class="pt-2 border-t border-white/15 flex items-center justify-between text-xs">' +
+          '<span class="text-muted">ID Perangkat</span>' +
+          '<strong id="khDevSlot" class="font-mono glass px-2.5 py-1 rounded-lg"></strong>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(modal);
+
+    var themeGrid = document.getElementById('khThemeGrid');
+    [
+      ['cyber', 'Cyber Neon'], ['samurai', 'Samurai'], ['joker', 'Joker'],
+      ['animasi', 'Animasi'], ['siang', 'Pemandangan'], ['galaxy', 'Galaxy'],
+      ['lava', 'Lava'], ['matrix', 'Matrix'], ['laut', 'Bawah Laut']
+    ].forEach(function (pair) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'px-2 py-2 rounded-xl text-[11px] font-bold glass text-center';
+      b.textContent = pair[1];
+      b.addEventListener('click', function () {
+        var orig = document.querySelector('[data-theme="' + pair[0] + '"]');
+        if (orig) orig.click();
+      });
+      themeGrid.appendChild(b);
+    });
+
+    var modeGrid = document.getElementById('khModeGrid');
+    if (btnTv) {
+      btnTv.classList.add('w-full', 'justify-center');
+      modeGrid.appendChild(btnTv);
+    }
+    if (btnScenery) {
+      btnScenery.classList.add('w-full', 'justify-center');
+      btnScenery.style.width = '100%';
+      btnScenery.addEventListener('click', function () { modal.classList.add('hidden'); });
+      modeGrid.appendChild(btnScenery);
+    }
+    if (btnServer) {
+      btnServer.classList.add('w-full', 'justify-center', 'py-2.5');
+      btnServer.addEventListener('click', function () { modal.classList.add('hidden'); });
+      document.getElementById('khServerSlot').appendChild(btnServer);
+    }
+
+    btnSet.addEventListener('click', function () {
+      var slot = document.getElementById('khDevSlot');
+      if (slot && pillDev) slot.textContent = pillDev.textContent || 'KH-0000-0000';
+      modal.classList.remove('hidden');
+    });
+    document.getElementById('khCloseSettings').addEventListener('click', function () {
+      modal.classList.add('hidden');
+    });
+    modal.addEventListener('click', function (e) {
+      if (e.target === modal) modal.classList.add('hidden');
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') modal.classList.add('hidden');
+    });
+  }
+
+  var searchInput = document.getElementById('searchInput');
+  if (searchInput) {
+    var heroCard = searchInput.closest('.glass');
+    if (heroCard) {
+      heroCard.style.padding = '10px 12px';
+      var heroTextCol = heroCard.querySelector('.md\\:col-span-3');
+      if (heroTextCol) {
+        Array.from(heroTextCol.children).forEach(function (ch) {
+          if (ch.tagName === 'H2' || ch.tagName === 'P' || ch.tagName === 'SPAN') {
+            ch.style.display = 'none';
+          }
+        });
+      }
+      var statGrid = heroCard.querySelector('.md\\:col-span-2');
+      if (statGrid) {
+        statGrid.className = 'md:col-span-2 grid grid-cols-4 gap-1.5';
+        Array.from(statGrid.children).forEach(function (card) {
+          card.style.padding = '6px 4px';
+        });
+      }
+    }
+  }
+})();
+</script>
 </body>
 </html>
